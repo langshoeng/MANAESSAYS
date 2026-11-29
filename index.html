@@ -176,6 +176,7 @@ details.st summary{font-weight:600;cursor:pointer}
 .bcard{border:2px solid var(--ink);border-radius:8px;padding:8px;break-inside:avoid}
 .bgrid{display:grid;gap:4px}
 .bcell{border:1px solid var(--line);border-radius:4px;padding:10px 4px;min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;overflow-wrap:anywhere}
+.qq{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;break-inside:avoid}.qq.qok{border-color:#2a8a4a;border-width:2px}.qq.qno{border-color:#c0392b;border-width:2px}.qh{margin-bottom:6px}.qopt{display:flex;gap:6px;align-items:center;margin:3px 0}.qmt{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}.qrow{display:flex;gap:8px;align-items:center;margin:4px 0;flex-wrap:wrap}.qemo{font-size:2em;line-height:1}.qq .gimg{max-height:70px;max-width:110px;border-radius:6px}.qans{margin-top:8px;padding:6px 10px;border-left:3px solid #2a8a4a;background:var(--bg)}.qline{display:inline-block;width:70%;min-width:200px;border-bottom:1px solid currentColor;height:1.4em}.qbox{display:inline-block;width:34px;height:24px;border:1px solid currentColor}.qprint{background:#fff;color:#000;padding:12px}.qprint .qq{border-color:#000;color:#000}.qkey{break-before:page}.gt .qq input:not([type]),.gt .qq textarea{max-width:100%}
 @media print{body.printing *{visibility:hidden}body.printing .bprint,body.printing .bprint *{visibility:visible}body.printing .bprint{position:absolute;left:0;top:0;width:100%}}
 .lpf{display:flex;flex-direction:column;gap:4px;margin:12px 0}
 .lpl{font-weight:600;font-size:.9rem}
@@ -1405,7 +1406,7 @@ function openP(s){
 $('#gmPrev').onclick=()=>{const i=gmsecs.indexOf(curP);if(i>0)openP(gmsecs[i-1])};
 $('#gmNext').onclick=()=>{const i=gmsecs.indexOf(curP);if(i<gmsecs.length-1)openP(gmsecs[i+1])};
 function beep(){try{const A=window.AudioContext||window.webkitAudioContext,c=new A(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=0.2;o.start();setTimeout(()=>{o.stop();c.close()},700)}catch(e){}try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
-function buildTool(b){return b.id==='picker'?toolPicker():b.id==='teams'?toolTeams():b.id==='bingo'?toolBingo():toolWords(b)}
+function buildTool(b){return b.id==='quiz'?toolQuiz():b.id==='picker'?toolPicker():b.id==='teams'?toolTeams():b.id==='bingo'?toolBingo():toolWords(b)}
 /* Name picker: spin the wheel, slot machine or boat race; groups are dealt out one by one */
 function gConfetti(box){
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
@@ -1601,6 +1602,145 @@ function toolBingo(){
   pr.onclick=()=>{if(!out.querySelector('.bcard')){toast('Make the cards first.');return}document.body.classList.add('printing');try{window.print()}catch(e){}setTimeout(()=>document.body.classList.remove('printing'),800)};
   const r=el('div','grp');r.append(sz,cn,mk,pr);out.className='bprint';
   w.append(ta,r,fl,out,call);return w;
+}
+/* Quiz and worksheet maker: questions are saved in this browser (mana_quizzes); Export and Import move them between computers */
+const QTYPES={mc:'Multiple choice',tf:'True or false',sa:'Question and answer',fib:'Fill in the blank',match:'Matching',order:'Put in order'},QMODES={ww:'Word to word',wp:'Word to picture',pw:'Picture to word'},LT='ABCDEFGHIJ';
+let QZ=null;
+const qzGet=()=>QZ||(QZ=(d=>d&&Array.isArray(d.quizzes)?d:{quizzes:[]})(lget('mana_quizzes',null)));
+const qzSave=()=>lset('mana_quizzes',qzGet());
+const qid=()=>'q'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const qDef=t=>t==='mc'?{type:t,id:qid(),q:'',opts:['','',''],ok:0}:t==='tf'?{type:t,id:qid(),q:'',ok:true}:t==='match'?{type:t,id:qid(),q:'Match each item.',mode:'ww',pairs:[{a:'',b:''},{a:'',b:''},{a:'',b:''}]}:t==='order'?{type:t,id:qid(),q:'Put these in the correct order.',items:['','','']}:{type:t,id:qid(),q:'',a:''};
+const qOk=q=>!!(q.type==='mc'?q.q.trim()&&q.opts.filter(x=>x.trim()).length>=2&&(q.opts[q.ok]||'').trim():q.type==='tf'?q.q.trim():q.type==='match'?q.pairs.filter(p=>p.a&&(q.mode!=='ww'||p.b)).length>=2:q.type==='order'?q.items.filter(x=>x.trim()).length>=2:q.q.trim()&&q.a.trim());
+const qVis=p=>{const v=gVis({w:p.a,e:p.e,img:p.img});return v?(v.img?gImg(v.img):el('span','qemo',v.e)):document.createTextNode(p.a)};
+function qRender(q,n,o){
+  const w=el('div','qq'),h=el('div','qh'),body=el('div'),nm='r'+Math.random().toString(36).slice(2),norm=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
+  h.append(el('b','',n+'. '+(q.q||'')));w.append(h,body);let ok=()=>false,ans='';
+  const radio=(txt,on)=>{const r=el('label','qopt');if(o.print)r.append(document.createTextNode('(   ) '+txt));else{const i=document.createElement('input');i.type='radio';i.name=nm;i.onchange=on;r.append(i,document.createTextNode(txt))}body.append(r)};
+  if(q.type==='mc'){
+    const ix=q.opts.map((t,i)=>i).filter(i=>q.opts[i].trim());if(o.shufO)shuffle(ix);let pick=-1;
+    ix.forEach((oi,k)=>radio(LT[k]+'. '+q.opts[oi],()=>pick=oi));
+    ans=LT[ix.indexOf(q.ok)]+'. '+q.opts[q.ok];ok=()=>pick===q.ok;
+  }else if(q.type==='tf'){
+    let pick=null;[true,false].forEach(v=>radio(v?'True':'False',()=>pick=v));ans=q.ok?'True':'False';ok=()=>pick===q.ok;
+  }else if(q.type==='sa'||q.type==='fib'){
+    let inp=null;if(o.print)body.append(el('span','qline'));else{inp=document.createElement('input');inp.setAttribute('aria-label','Your answer');body.append(inp)}
+    ans=q.a;ok=()=>!!inp&&q.a.split('/').some(x=>norm(x)&&norm(x)===norm(inp.value));
+  }else if(q.type==='match'){
+    const ps=q.pairs.filter(p=>p.a&&(q.mode!=='ww'||p.b)),r=shuffle(ps.map((p,i)=>i)),sels=[],g=el('div','qmt'),L=el('div'),R=el('div');
+    ps.forEach((p,i)=>{const row=el('div','qrow');row.append(el('b','',(i+1)+'.'));row.append(q.mode==='pw'?qVis(p):document.createTextNode(p.a));
+      if(o.print)row.append(el('span','qbox'));else{const s=el('select');s.append(new Option('?',''));ps.forEach((_,k)=>s.append(new Option(LT[k],LT[k])));sels.push(s);row.append(s)}L.append(row)});
+    r.forEach((pi,k)=>{const p=ps[pi],row=el('div','qrow');row.append(el('b','',LT[k]+'.'),q.mode==='wp'?qVis(p):document.createTextNode(q.mode==='ww'?p.b:p.a));R.append(row)});
+    g.append(L,R);body.append(g);ans=ps.map((p,i)=>(i+1)+'-'+LT[r.indexOf(i)]).join(',  ');
+    ok=()=>sels.length>0&&sels.every((s,i)=>s.value===LT[r.indexOf(i)]);
+  }else{
+    const its=q.items.filter(x=>x.trim()),ix=shuffle(its.map((_,i)=>i)),sels=[];
+    ix.forEach(i=>{const row=el('div','qrow');if(o.print)row.append(el('span','qbox'));else{const s=el('select');s.append(new Option('?',''));its.forEach((_,k)=>s.append(new Option(k+1,k+1)));sels.push([s,i]);row.append(s)}row.append(document.createTextNode(its[i]));body.append(row)});
+    ans=its.join('  >  ');ok=()=>sels.every(([s,i])=>s.value===String(i+1));
+  }
+  const qa=el('div','qans','Answer: '+ans);qa.hidden=true;if(!o.print)w.append(qa);
+  return{node:w,ok,ans,qa,mark:v=>{w.classList.toggle('qok',v);w.classList.toggle('qno',!v)}};
+}
+function toolQuiz(){
+  const data=qzGet(),w=el('div','gt'),top=el('div','grp'),sel=el('select'),meter=el('p','lbl'),main=el('div'),imp=el('input');
+  let cur=data.quizzes.find(x=>x.id===prefs.qzcur)||data.quizzes[0]||null,mode='edit';
+  sel.setAttribute('aria-label','Choose a quiz');imp.type='file';imp.accept='.json,application/json';imp.hidden=true;
+  const upd=()=>{const kb=Math.round(JSON.stringify(data).length/1024);meter.textContent='Storage: your saved quizzes use about '+kb+' KB. Browsers allow roughly 5,000 KB (5 MB) per site, shared with your lesson plans and word categories. Photos use a lot of this space and emoji use almost none, so use emoji where you can, resize photos, and press Export to keep a backup file.';meter.style.color=kb>3500?'#c0392b':''};
+  const chg=()=>{qzSave();upd()};
+  const fill=()=>{sel.textContent='';data.quizzes.forEach(x=>sel.append(new Option(x.name||'Untitled quiz',x.id)));if(cur)sel.value=cur.id};
+  const pick=c=>{cur=c;prefs.qzcur=c?c.id:'';save();fill();draw()};
+  const add=(name,qs)=>{const c={id:qid(),name,qs,shufQ:false,shufO:false,hdr:true};data.quizzes.push(c);chg();pick(c)};
+  const nb=el('button','primary','New quiz'),sb=el('button','','Add sample quiz'),ib=el('button','','Import'),eb=el('button','','Export'),db=el('button','danger','Delete quiz');
+  nb.onclick=()=>add('My quiz',[qDef('mc')]);
+  sb.onclick=()=>add('Sample quiz',[
+    {type:'mc',id:qid(),q:'She ___ to school every day.',opts:['go','goes','going'],ok:1},
+    {type:'tf',id:qid(),q:'The plural of "child" is "childs".',ok:false},
+    {type:'sa',id:qid(),q:'What is the plural of "child"?',a:'children'},
+    {type:'fib',id:qid(),q:'I have lived here ___ 2020.',a:'since'},
+    {type:'match',id:qid(),q:'Match the words with the same meaning.',mode:'ww',pairs:[{a:'big',b:'large'},{a:'quick',b:'fast'},{a:'little',b:'small'}]},
+    {type:'match',id:qid(),q:'Match each word to its picture.',mode:'wp',pairs:[{a:'cat',e:'🐱'},{a:'dog',e:'🐶'},{a:'fish',e:'🐟'}]},
+    {type:'order',id:qid(),q:'Put the days in order.',items:['Monday','Tuesday','Wednesday','Thursday']}]);
+  ib.onclick=()=>imp.click();
+  imp.onchange=()=>{const f=imp.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{try{const d=JSON.parse(fr.result),list=Array.isArray(d.quizzes)?d.quizzes:d.qs?[d]:[];if(!list.length)throw 0;
+    list.forEach(x=>data.quizzes.push({id:qid(),name:String(x.name||'Imported quiz'),qs:(x.qs||[]).filter(q=>q&&QTYPES[q.type]).map(q=>Object.assign(qDef(q.type),q,{id:qid()})),shufQ:!!x.shufQ,shufO:!!x.shufO,hdr:x.hdr!==false}));
+    chg();pick(data.quizzes[data.quizzes.length-1]);toast('Imported '+list.length+' quiz'+(list.length>1?'zes':'')+'.')}catch(e){toast('That file is not a quiz file.')}};fr.readAsText(f);imp.value=''};
+  eb.onclick=()=>{if(!cur){toast('Make a quiz first.');return}dlBlob(new Blob([JSON.stringify({quizzes:[cur]})],{type:'application/json'}),(cur.name||'quiz').replace(/[^\w-]+/g,'_')+'.json')};
+  let arm=0;db.onclick=()=>{if(!cur)return;if(!arm){arm=1;db.textContent='Click again to delete';setTimeout(()=>{arm=0;db.textContent='Delete quiz'},3000);return}
+    arm=0;db.textContent='Delete quiz';data.quizzes.splice(data.quizzes.indexOf(cur),1);chg();pick(data.quizzes[0]||null)};
+  sel.onchange=()=>pick(data.quizzes.find(x=>x.id===sel.value)||null);
+  top.append(sel,nb,sb,ib,eb,db,imp);
+  const qList=()=>{const a=cur.qs.filter(qOk);return cur.shufQ?shuffle(a.slice()):a};
+  const mkPrint=key=>{
+    const c=el('div','bprint qprint'),rs=qList().map((q,i)=>qRender(q,i+1,{print:true,shufO:cur.shufO}));
+    if(!rs.length){toast('Add at least one complete question first.');return}
+    c.append(el('h2','',cur.name||'Quiz'));
+    if(cur.hdr)c.append(el('p','','Name: ____________________   Date: ____________   Score: ______ / '+rs.length));
+    rs.forEach(r=>c.append(r.node));
+    if(key){const k=el('div','qkey');k.append(el('h2','',(cur.name||'Quiz')+' - answer key'));rs.forEach((r,i)=>k.append(el('p','',(i+1)+'. '+r.ans)));c.append(k)}
+    printNode(c);
+  };
+  const play=box=>{
+    box.textContent='';const rs=qList().map((q,i)=>qRender(q,i+1,{shufO:cur.shufO})),btns=[],bar=el('div','grp'),all=el('input'),al=el('label','lbl'),ck=el('button','primary','Check my answers'),again=el('button','','Start again'),sc=el('b','');
+    all.type='checkbox';al.style.cssText='display:flex;gap:6px;align-items:center';al.append(all,document.createTextNode('Show all answers'));
+    all.onchange=()=>rs.forEach((r,i)=>{r.qa.hidden=!all.checked;btns[i].textContent=all.checked?'Hide answer':'Show answer'});
+    ck.onclick=()=>{let n=0;rs.forEach(r=>{const v=!!r.ok();if(v)n++;r.mark(v)});sc.textContent='Score: '+n+' / '+rs.length};
+    again.onclick=()=>play(box);bar.append(al,ck,again,sc);box.append(bar);
+    if(!rs.length)box.append(el('p','lbl','No complete questions yet. Go to Edit questions and finish at least one.'));
+    rs.forEach(r=>{const b=el('button','','Show answer');b.onclick=()=>{r.qa.hidden=!r.qa.hidden;b.textContent=r.qa.hidden?'Show answer':'Hide answer'};btns.push(b);r.node.insertBefore(b,r.qa);box.append(r.node)});
+  };
+  const txt=(v,ph,fn,tag)=>{const i=el(tag||'input');i.value=v||'';i.placeholder=ph;i.setAttribute('aria-label',ph);i.oninput=()=>{fn(i.value);chg()};return i};
+  const edQ=(q,i)=>{
+    const c=el('div','qq'),bar=el('div','grp'),ty=el('select'),f=el('div');
+    Object.keys(QTYPES).forEach(k=>ty.append(new Option(QTYPES[k],k)));ty.value=q.type;ty.setAttribute('aria-label','Question type');
+    ty.onchange=()=>{const keep=q.q;Object.keys(q).forEach(k=>delete q[k]);Object.assign(q,qDef(ty.value));if(keep&&q.type!=='match'&&q.type!=='order')q.q=keep;chg();draw()};
+    const mv=(t,d)=>{const b=el('button','',t);b.onclick=()=>{const j=i+d;if(j<0||j>=cur.qs.length)return;cur.qs.splice(i,1);cur.qs.splice(j,0,q);chg();draw()};return b};
+    const cp=el('button','','Copy');cp.onclick=()=>{cur.qs.splice(i+1,0,Object.assign(JSON.parse(JSON.stringify(q)),{id:qid()}));chg();draw()};
+    const rm=el('button','danger','Delete');rm.onclick=()=>{cur.qs.splice(i,1);chg();draw()};
+    bar.append(el('b','','Q'+(i+1)),ty,mv('Up',-1),mv('Down',1),cp,rm);if(!qOk(q))bar.append(el('span','lbl','Incomplete: left out of the quiz'));
+    const qt=txt(q.q,q.type==='fib'?'Sentence, use ___ for the blank':'Question or instruction',v=>q.q=v,'textarea');qt.rows=2;qt.style.width='100%';c.append(bar,qt);
+    if(q.type==='mc'){
+      q.opts.forEach((o,k)=>{const r=el('div','qrow'),ra=el('input');ra.type='radio';ra.name='ok'+q.id;ra.checked=q.ok===k;ra.title='Correct answer';ra.setAttribute('aria-label','Correct option '+(k+1));ra.onchange=()=>{q.ok=k;chg()};
+        r.append(ra,txt(o,'Option '+LT[k],v=>q.opts[k]=v));if(q.opts.length>2){const x=el('button','','Remove');x.onclick=()=>{q.opts.splice(k,1);if(q.ok===k)q.ok=0;else if(q.ok>k)q.ok--;chg();draw()};r.append(x)}f.append(r)});
+      if(q.opts.length<6){const a=el('button','','Add option');a.onclick=()=>{q.opts.push('');chg();draw()};f.append(a)}
+      f.append(el('p','lbl','Select the circle next to the correct option.'));
+    }else if(q.type==='tf'){
+      const s=el('select');s.append(new Option('The statement is True','1'),new Option('The statement is False','0'));s.value=q.ok?'1':'0';s.onchange=()=>{q.ok=s.value==='1';chg()};f.append(s);
+    }else if(q.type==='sa'||q.type==='fib'){
+      f.append(txt(q.a,'Correct answer (use / between answers that are also accepted)',v=>q.a=v));
+    }else if(q.type==='match'){
+      const ms=el('select');Object.keys(QMODES).forEach(k=>ms.append(new Option(QMODES[k],k)));ms.value=q.mode;ms.onchange=()=>{q.mode=ms.value;chg();draw()};f.append(ms);
+      q.pairs.forEach((p,k)=>{
+        const r=el('div','qrow'),rm2=el('button','','Remove');r.append(txt(p.a,q.mode==='ww'?'Left item':'Word',v=>p.a=v));
+        if(q.mode==='ww')r.append(txt(p.b,'Matches with',v=>p.b=v));
+        else{const th=el('span','qemo'),ref=()=>{th.textContent='';const v=gVis({w:p.a,e:p.e,img:p.img});if(v)th.append(v.img?gImg(v.img):document.createTextNode(v.e));else th.textContent='?'};
+          const em=txt(p.e,'emoji',v=>{p.e=v.trim();ref()});em.className='wemo';
+          const fi=el('input');fi.type='file';fi.accept='image/*';fi.hidden=true;const ph=el('button','',p.img?'Remove photo':'Photo');
+          ph.onclick=()=>{if(p.img){delete p.img;ph.textContent='Photo';chg();ref();return}fi.click()};
+          fi.onchange=()=>{const fl=fi.files[0];if(!fl)return;gResize(fl,d=>{if(!d){toast('Could not read that picture.');return}p.img=d;ph.textContent='Remove photo';chg();ref()});fi.value=''};
+          ref();r.append(em,ph,fi,th)}
+        if(q.pairs.length>2){rm2.onclick=()=>{q.pairs.splice(k,1);chg();draw()};r.append(rm2)}f.append(r)});
+      if(q.pairs.length<10){const a=el('button','','Add pair');a.onclick=()=>{q.pairs.push({a:'',b:''});chg();draw()};f.append(a)}
+      if(q.mode!=='ww')f.append(el('p','lbl','Type a word, then choose a picture: an emoji, a photo, or leave both empty for an automatic emoji on common words (cat, dog, apple...). Photos use browser storage.'));
+    }else{
+      const t=txt(q.items.join('\n'),'Items in the correct order, one per line',v=>q.items=v.split('\n').map(x=>x.trim()).filter(Boolean),'textarea');t.rows=5;t.style.width='100%';f.append(t);
+    }
+    c.append(f);return c;
+  };
+  const edit=box=>{
+    box.textContent='';cur.qs.forEach((q,i)=>box.append(edQ(q,i)));
+    const a=el('div','grp');a.append(el('span','lbl','Add a question:'));
+    Object.keys(QTYPES).forEach(k=>{const b=el('button','',QTYPES[k]);b.onclick=()=>{cur.qs.push(qDef(k));chg();draw()};a.append(b)});box.append(a);
+  };
+  const draw=()=>{
+    main.textContent='';if(!cur){main.append(el('p','lbl','No quiz yet. Press New quiz, or Add sample quiz to see every question type.'));return}
+    const nm=txt(cur.name,'Quiz title',v=>{cur.name=v;const o=[...sel.options].find(x=>x.value===cur.id);if(o)o.textContent=v||'Untitled quiz'}),opt=el('div','grp'),md=el('div','grp'),box=el('div');
+    const ck=(t,k)=>{const l=el('label','lbl'),i=el('input');i.type='checkbox';i.checked=!!cur[k];i.onchange=()=>{cur[k]=i.checked;chg()};l.style.cssText='display:flex;gap:6px;align-items:center';l.append(i,document.createTextNode(t));opt.append(l)};
+    ck('Shuffle questions','shufQ');ck('Shuffle multiple choice options','shufO');ck('Name, date and score line on print-outs','hdr');
+    [['edit','Edit questions'],['take','Try it on screen']].forEach(([m,t])=>{const b=el('button',mode===m?'primary':'',t);b.onclick=()=>{mode=m;draw()};md.append(b)});
+    const p1=el('button','','Print worksheet'),p2=el('button','','Print with answer key');p1.onclick=()=>mkPrint(false);p2.onclick=()=>mkPrint(true);md.append(p1,p2);
+    main.append(nm,opt,md,box);mode==='edit'?edit(box):play(box);
+  };
+  fill();draw();upd();
+  w.append(top,main,meter);return w;
 }
 /* Word cards: themes from games.json plus categories added in the browser; every word gets a picture (photo, emoji, or an automatic emoji for common words) */
 const GE=Object.create(null),GSTOP=new Set(['a','an','the','to','your','my','his','her','our','of','in','on','at','is','are','some']);
