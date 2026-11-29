@@ -1615,19 +1615,19 @@ const qOk=q=>!!(q.type==='mc'?q.q.trim()&&q.opts.filter(x=>x.trim()).length>=2&&
 const qVis=p=>{const v=gVis({w:p.a,e:p.e,img:p.img});return v?(v.img?gImg(v.img):el('span','qemo',v.e)):document.createTextNode(p.a)};
 function qRender(q,n,o){
   const w=el('div','qq'),h=el('div','qh'),body=el('div'),nm='r'+Math.random().toString(36).slice(2),norm=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
-  h.append(el('b','',(o.noQ?'':n+'. ')+(q.q||'')));w.append(h,body);let ok=()=>false,ans='',detail=()=>{},res=null,got=null,max=1,score=null;const marks=[],mk=(host,v)=>{const s=el('span','qmk',v?'✔️':'❌');s.setAttribute('aria-label',v?'Correct':'Wrong');host.append(s);marks.push(s)};
+  h.append(el('b','',n+'. '+(q.q||'')));w.append(h,body);let ok=()=>false,ans='',detail=()=>{},res=null,got=null,max=1,score=null;const marks=[],mk=(host,v)=>{const s=el('span','qmk',v?'✔️':'❌');s.setAttribute('aria-label',v?'Correct':'Wrong');host.append(s);marks.push(s)};
   const radio=(txt,on)=>{const r=el('label','qopt');if(o.print)r.append(document.createTextNode('(   ) '+txt));else{const i=document.createElement('input');i.type='radio';i.name=nm;i.onchange=on;r.append(i,document.createTextNode(txt))}body.append(r);return r};
   if(q.type==='mc'){
     const ix=q.opts.map((t,i)=>i).filter(i=>q.opts[i].trim());if(o.shufO)shuffle(ix);let pick=-1;
-    const labs={};ix.forEach((oi,k)=>labs[oi]=radio((q.nonum?'':LT[k]+'. ')+q.opts[oi],()=>pick=oi));detail=show=>{if(pick>=0)mk(labs[pick],pick===q.ok);if(show&&pick!==q.ok)mk(labs[q.ok],true)};
-    ans=(q.nonum?'':LT[ix.indexOf(q.ok)]+'. ')+q.opts[q.ok];ok=()=>pick===q.ok;
+    const labs={};ix.forEach((oi,k)=>labs[oi]=radio((o.noL?'':LT[k]+'. ')+q.opts[oi],()=>pick=oi));detail=show=>{if(pick>=0)mk(labs[pick],pick===q.ok);if(show&&pick!==q.ok)mk(labs[q.ok],true)};
+    ans=(o.noL?'':LT[ix.indexOf(q.ok)]+'. ')+q.opts[q.ok];ok=()=>pick===q.ok;
   }else if(q.type==='tf'){
     let pick=null;const lb={};[true,false].forEach(v=>lb[v]=radio(v?'True':'False',()=>pick=v));detail=show=>{if(pick!==null)mk(lb[pick],pick===q.ok);if(show&&pick!==q.ok)mk(lb[q.ok],true)};ans=q.ok?'True':'False';ok=()=>pick===q.ok;
   }else if(q.type==='sa'||q.type==='fib'){
     let inp=null;if(o.print)body.append(el('span','qline'));else{inp=document.createElement('input');inp.setAttribute('aria-label','Your answer');body.append(inp)}
     ans=q.a;ok=()=>!!inp&&q.a.split('/').some(x=>norm(x)&&norm(x)===norm(inp.value));
   }else if(q.type==='match'){
-    const ps=q.pairs.filter(p=>p.a&&(q.mode!=='ww'||p.b)),r=shuffle(ps.map((p,i)=>i)),sels=[],lrows=[],g=el('div','qmt'),nn=!!q.nonum&&q.mode!=='wp',rt=pi=>q.mode==='ww'?ps[pi].b:ps[pi].a;
+    const ps=q.pairs.filter(p=>p.a&&(q.mode!=='ww'||p.b)),r=shuffle(ps.map((p,i)=>i)),sels=[],lrows=[],g=el('div','qmt'),nn=!!o.noL&&q.mode!=='wp',rt=pi=>q.mode==='ww'?ps[pi].b:ps[pi].a;
     ps.forEach((p,i)=>{const row=el('div','qrow qml');lrows.push(row);if(!nn)row.append(el('b','',(i+1)+'.'));row.append(q.mode==='pw'?qVis(p):document.createTextNode(p.a));
       if(o.print){if(!nn)row.append(el('span','qbox'))}else{const s=el('select');s.append(new Option('?',''));ps.forEach((_,k)=>s.append(new Option(nn?rt(r[k]):LT[k],LT[k])));sels.push(s);row.append(s)}
       const pr=ps[r[i]],rc=el('div','qrow qmr');if(!nn)rc.append(el('b','',LT[i]+'.'));rc.append(q.mode==='wp'?qVis(pr):document.createTextNode(rt(r[i])));g.append(row,rc)});
@@ -1673,7 +1673,7 @@ function toolQuiz(){
   top.append(sel,nb,sb,ib,eb,db,imp);
   const qList=()=>{const a=cur.qs.filter(qOk);return cur.shufQ?shuffle(a.slice()):a};
   const mkPrint=key=>{
-    const c=el('div','bprint qprint'),rs=qList().map((q,i)=>qRender(q,i+1,{print:true,shufO:cur.shufO,noQ:cur.noQ}));
+    const c=el('div','bprint qprint'),rs=qList().map((q,i)=>qRender(q,i+1,{print:true,shufO:cur.shufO,noL:cur.noLbl}));
     if(!rs.length){toast('Add at least one complete question first.');return}
     c.append(el('h2','',cur.name||'Quiz'));
     if(cur.hdr)c.append(el('p','','Name: ____________________   Date: ____________   Score: ______ / '+rs.length));
@@ -1683,7 +1683,7 @@ function toolQuiz(){
   };
   const play=box=>{
     const was=box.classList.contains('qfull');box.textContent='';
-    const rs=qList().map((q,i)=>qRender(q,i+1,{shufO:cur.shufO,noQ:cur.noQ})),btns=[],bar=el('div','grp'),all=el('input'),al=el('label','lbl'),ck=el('button','primary','Check my answers'),again=el('button','','Start again'),sc=el('b',''),fsb=el('button','','Full screen'),xb=el('button','','Exit full screen'),nav=el('div','qnav'),bk=el('button','','Back'),nx=el('button','primary','Next'),ct=el('b',''),ol=el('label','lbl'),one=el('input');
+    const rs=qList().map((q,i)=>qRender(q,i+1,{shufO:cur.shufO,noL:cur.noLbl})),btns=[],bar=el('div','grp'),all=el('input'),al=el('label','lbl'),ck=el('button','primary','Check my answers'),again=el('button','','Start again'),sc=el('b',''),fsb=el('button','','Full screen'),xb=el('button','','Exit full screen'),nav=el('div','qnav'),bk=el('button','','Back'),nx=el('button','primary','Next'),ct=el('b',''),ol=el('label','lbl'),one=el('input');
     let idx=0;
     one.type='checkbox';one.checked=cur.fsOne!==false;ol.style.cssText=al.style.cssText='display:flex;gap:6px;align-items:center';ol.append(one,document.createTextNode('Full screen: one question at a time'));
     const isFull=()=>box.classList.contains('qfull');
@@ -1714,7 +1714,6 @@ function toolQuiz(){
     if(was)box.classList.add('qfull');slide();
   };
   const txt=(v,ph,fn,tag)=>{const i=el(tag||'input');i.value=v||'';i.placeholder=ph;i.setAttribute('aria-label',ph);i.oninput=()=>{fn(i.value);chg()};return i};
-  const nnBox=(q,t,lock)=>{const l=el('label','lbl'),i=el('input');i.type='checkbox';i.checked=lock?true:!q.nonum;i.disabled=!!lock;i.onchange=()=>{q.nonum=!i.checked;chg()};l.style.cssText='display:flex;gap:6px;align-items:center';l.append(i,document.createTextNode(t));return l};
   const edQ=(q,i)=>{
     const c=el('div','qq'),bar=el('div','grp'),ty=el('select'),f=el('div');
     Object.keys(QTYPES).forEach(k=>ty.append(new Option(QTYPES[k],k)));ty.value=q.type;ty.setAttribute('aria-label','Question type');
@@ -1728,13 +1727,13 @@ function toolQuiz(){
       q.opts.forEach((o,k)=>{const r=el('div','qrow'),ra=el('input');ra.type='radio';ra.name='ok'+q.id;ra.checked=q.ok===k;ra.title='Correct answer';ra.setAttribute('aria-label','Correct option '+(k+1));ra.onchange=()=>{q.ok=k;chg()};
         r.append(ra,txt(o,'Option '+LT[k],v=>q.opts[k]=v));if(q.opts.length>2){const x=el('button','','Remove');x.onclick=()=>{q.opts.splice(k,1);if(q.ok===k)q.ok=0;else if(q.ok>k)q.ok--;chg();draw()};r.append(x)}f.append(r)});
       if(q.opts.length<6){const a=el('button','','Add option');a.onclick=()=>{q.opts.push('');chg();draw()};f.append(a)}
-      f.append(nnBox(q,'Show letters (A, B, C) before the options',false),el('p','lbl','Select the circle next to the correct option.'));
+      f.append(el('p','lbl','Select the circle next to the correct option.'));
     }else if(q.type==='tf'){
       const s=el('select');s.append(new Option('The statement is True','1'),new Option('The statement is False','0'));s.value=q.ok?'1':'0';s.onchange=()=>{q.ok=s.value==='1';chg()};f.append(s);
     }else if(q.type==='sa'||q.type==='fib'){
       f.append(txt(q.a,'Correct answer (use / between answers that are also accepted)',v=>q.a=v));
     }else if(q.type==='match'){
-      const ms=el('select');Object.keys(QMODES).forEach(k=>ms.append(new Option(QMODES[k],k)));ms.value=q.mode;ms.onchange=()=>{q.mode=ms.value;chg();draw()};f.append(ms,nnBox(q,q.mode==='wp'?'Show numbers and letters (always needed when matching to pictures)':'Show numbers and letters on the items',q.mode==='wp'));
+      const ms=el('select');Object.keys(QMODES).forEach(k=>ms.append(new Option(QMODES[k],k)));ms.value=q.mode;ms.onchange=()=>{q.mode=ms.value;chg();draw()};f.append(ms);
       q.pairs.forEach((p,k)=>{
         const r=el('div','qrow'),rm2=el('button','','Remove');r.append(txt(p.a,q.mode==='ww'?'Left item':'Word',v=>p.a=v));
         if(q.mode==='ww')r.append(txt(p.b,'Matches with',v=>p.b=v));
@@ -1761,7 +1760,7 @@ function toolQuiz(){
     main.textContent='';if(!cur){main.append(el('p','lbl','No quiz yet. Press New quiz, or Add sample quiz to see every question type.'));return}
     const nm=txt(cur.name,'Quiz title',v=>{cur.name=v;const o=[...sel.options].find(x=>x.value===cur.id);if(o)o.textContent=v||'Untitled quiz'}),opt=el('div','grp'),md=el('div','grp'),box=el('div');
     const ck=(t,k)=>{const l=el('label','lbl'),i=el('input');i.type='checkbox';i.checked=!!cur[k];i.onchange=()=>{cur[k]=i.checked;chg()};l.style.cssText='display:flex;gap:6px;align-items:center';l.append(i,document.createTextNode(t));opt.append(l)};
-    ck('Shuffle questions','shufQ');ck('Hide question numbers','noQ');ck('Shuffle multiple choice options','shufO');ck('Name, date and score line on print-outs','hdr');
+    ck('Shuffle questions','shufQ');ck('Hide item labels (1, 2, 3 / A, B, C)','noLbl');ck('Shuffle multiple choice options','shufO');ck('Name, date and score line on print-outs','hdr');
     [['edit','Edit questions'],['take','Try it on screen']].forEach(([m,t])=>{const b=el('button',mode===m?'primary':'',t);b.onclick=()=>{mode=m;draw()};md.append(b)});
     const p1=el('button','','Print worksheet'),p2=el('button','','Print with answer key');p1.onclick=()=>mkPrint(false);p2.onclick=()=>mkPrint(true);md.append(p1,p2);
     main.append(nm,opt,md,box);mode==='edit'?edit(box):play(box);
