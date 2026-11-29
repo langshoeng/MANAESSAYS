@@ -1615,7 +1615,7 @@ const qOk=q=>!!(q.type==='mc'?q.q.trim()&&q.opts.filter(x=>x.trim()).length>=2&&
 const qVis=p=>{const v=gVis({w:p.a,e:p.e,img:p.img});return v?(v.img?gImg(v.img):el('span','qemo',v.e)):document.createTextNode(p.a)};
 function qRender(q,n,o){
   const w=el('div','qq'),h=el('div','qh'),body=el('div'),nm='r'+Math.random().toString(36).slice(2),norm=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
-  h.append(el('b','',n+'. '+(q.q||'')));w.append(h,body);let ok=()=>false,ans='',detail=()=>{},res=null;const marks=[],mk=(host,v)=>{const s=el('span','qmk',v?'✔️':'❌');s.setAttribute('aria-label',v?'Correct':'Wrong');host.append(s);marks.push(s)};
+  h.append(el('b','',n+'. '+(q.q||'')));w.append(h,body);let ok=()=>false,ans='',detail=()=>{},res=null,got=null,max=1,score=null;const marks=[],mk=(host,v)=>{const s=el('span','qmk',v?'✔️':'❌');s.setAttribute('aria-label',v?'Correct':'Wrong');host.append(s);marks.push(s)};
   const radio=(txt,on)=>{const r=el('label','qopt');if(o.print)r.append(document.createTextNode('(   ) '+txt));else{const i=document.createElement('input');i.type='radio';i.name=nm;i.onchange=on;r.append(i,document.createTextNode(txt))}body.append(r);return r};
   if(q.type==='mc'){
     const ix=q.opts.map((t,i)=>i).filter(i=>q.opts[i].trim());if(o.shufO)shuffle(ix);let pick=-1;
@@ -1632,15 +1632,15 @@ function qRender(q,n,o){
       if(o.print)row.append(el('span','qbox'));else{const s=el('select');s.append(new Option('?',''));ps.forEach((_,k)=>s.append(new Option(LT[k],LT[k])));sels.push(s);row.append(s)}
       const pr=ps[r[i]],rt=el('div','qrow qmr');rt.append(el('b','',LT[i]+'.'),q.mode==='wp'?qVis(pr):document.createTextNode(q.mode==='ww'?pr.b:pr.a));g.append(row,rt)});
     body.append(g);ans=ps.map((p,i)=>(i+1)+'-'+LT[r.indexOf(i)]).join(',  ');
-    ok=()=>sels.length>0&&sels.every((s,i)=>s.value===LT[r.indexOf(i)]);detail=()=>sels.forEach((s,i)=>mk(lrows[i],s.value===LT[r.indexOf(i)]));
+    ok=()=>sels.length>0&&sels.every((s,i)=>s.value===LT[r.indexOf(i)]);max=ps.length;score=()=>sels.filter((s,i)=>s.value===LT[r.indexOf(i)]).length;detail=()=>sels.forEach((s,i)=>mk(lrows[i],s.value===LT[r.indexOf(i)]));
   }else{
     const its=q.items.filter(x=>x.trim()),ix=shuffle(its.map((_,i)=>i)),sels=[],orows=[];
     ix.forEach(i=>{const row=el('div','qrow qol');orows.push(row);if(o.print)row.append(el('span','qbox'));else{const s=el('select');s.append(new Option('?',''));its.forEach((_,k)=>s.append(new Option(k+1,k+1)));sels.push([s,i]);row.append(s)}row.append(document.createTextNode(its[i]));body.append(row)});
-    ans=its.join('  >  ');ok=()=>sels.every(([s,i])=>s.value===String(i+1));detail=()=>sels.forEach(([s,i],k)=>mk(orows[k],s.value===String(i+1)));
+    ans=its.join('  >  ');ok=()=>sels.every(([s,i])=>s.value===String(i+1));max=its.length;score=()=>sels.filter(([s,i])=>s.value===String(i+1)).length;detail=()=>sels.forEach(([s,i],k)=>mk(orows[k],s.value===String(i+1)));
   }
   const qa=el('div','qans','Answer: '+ans);qa.hidden=true;if(!o.print)w.append(qa);
-  const clear=()=>{marks.splice(0).forEach(s=>s.remove());w.classList.remove('qok','qno');res=null};
-  return{node:w,ok,ans,qa,clear,res:()=>res,check:show=>{clear();const v=!!ok();res=v;mk(h,v);w.classList.add(v?'qok':'qno');detail(show,v);return v}};
+  const clear=()=>{marks.splice(0).forEach(s=>s.remove());w.classList.remove('qok','qno');res=null;got=null};
+  return{node:w,ok,ans,qa,clear,max,res:()=>res,got:()=>got,check:show=>{clear();const v=!!ok(),p=score?score():(v?1:0);res=v;got=p;mk(h,v);if(max>1){const s=el('span','qmk',p+' / '+max);h.append(s);marks.push(s)}w.classList.add(v?'qok':'qno');detail(show,v);return v}};
 }
 function toolQuiz(){
   const data=qzGet(),w=el('div','gt'),top=el('div','grp'),sel=el('select'),meter=el('p','lbl'),main=el('div'),imp=el('input');
@@ -1700,7 +1700,7 @@ function toolQuiz(){
       if(one.checked&&!/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)){if(e.key==='ArrowRight'){e.preventDefault();nx.onclick()}else if(e.key==='ArrowLeft'){e.preventDefault();bk.onclick()}}};
     document.addEventListener('fullscreenchange',box._fl);document.addEventListener('keydown',box._kd);
     all.type='checkbox';al.append(all,document.createTextNode('Show all answers'));
-    const updScore=()=>{const d=rs.filter(r=>r.res()!==null);sc.textContent=d.length?'Score: '+d.filter(r=>r.res()).length+' / '+rs.length+'  (checked '+d.length+')':''};
+    const updScore=()=>{const d=rs.filter(r=>r.got()!==null),tot=rs.reduce((a,r)=>a+r.max,0);sc.textContent=d.length?'Score: '+d.reduce((a,r)=>a+r.got(),0)+' / '+tot+'  ('+d.length+' of '+rs.length+' questions checked)':''};
     const setShow=(r,i,on)=>{r.qa.hidden=!on;btns[i].textContent=on?'Hide answer':'Show answer';if(on)r.check(true);else if(r.ck)r.check(false);else r.clear()};
     all.onchange=()=>{rs.forEach((r,i)=>setShow(r,i,all.checked));updScore()};
     ck.onclick=()=>{rs.forEach(r=>{r.ck=true;r.check(!r.qa.hidden)});updScore()};
