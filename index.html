@@ -177,6 +177,7 @@ details.st summary{font-weight:600;cursor:pointer}
 .bgrid{display:grid;gap:4px}
 .bcell{border:1px solid var(--line);border-radius:4px;padding:10px 4px;min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;overflow-wrap:anywhere}
 .qq{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;break-inside:avoid}.qq.qok{border-color:#2a8a4a;border-width:2px}.qq.qno{border-color:#c0392b;border-width:2px}.qh{margin-bottom:6px}.qopt{display:flex;gap:6px;align-items:center;margin:3px 0}.qmt{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}.qrow{display:flex;gap:8px;align-items:center;margin:4px 0;flex-wrap:wrap}.qemo{font-size:2em;line-height:1}.qq .gimg{max-height:70px;max-width:110px;border-radius:6px}.qans{margin-top:8px;padding:6px 10px;border-left:3px solid #2a8a4a;background:var(--bg)}.qline{display:inline-block;width:70%;min-width:200px;border-bottom:1px solid currentColor;height:1.4em}.qbox{display:inline-block;width:34px;height:24px;border:1px solid currentColor}.qprint{background:#fff;color:#000;padding:12px}.qprint .qq{border-color:#000;color:#000}.qkey{break-before:page}.gt .qq input:not([type]),.gt .qq textarea{max-width:100%}
+.qfull{position:fixed;inset:0;z-index:9999;overflow:auto;background:var(--bg);color:var(--ink);padding:0 6vw 40px;font-size:1.35rem}.qfull>.grp:first-child{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:12px}.qfull button,.qfull select,.qfull input:not([type]){font-size:1em}.qfull input[type=radio],.qfull input[type=checkbox]{width:1.1em;height:1.1em}.qfull .qq{font-size:1.15em;padding:18px}.qfull .qemo{font-size:3.2em}.qfull .qq .gimg{max-height:170px;max-width:260px}.qnav{display:flex;gap:12px;align-items:center;margin:10px 0}.qnav[hidden],.qfull [hidden]{display:none!important}
 @media print{body.printing *{visibility:hidden}body.printing .bprint,body.printing .bprint *{visibility:visible}body.printing .bprint{position:absolute;left:0;top:0;width:100%}}
 .lpf{display:flex;flex-direction:column;gap:4px;margin:12px 0}
 .lpl{font-weight:600;font-size:.9rem}
@@ -1679,13 +1680,34 @@ function toolQuiz(){
     printNode(c);
   };
   const play=box=>{
-    box.textContent='';const rs=qList().map((q,i)=>qRender(q,i+1,{shufO:cur.shufO})),btns=[],bar=el('div','grp'),all=el('input'),al=el('label','lbl'),ck=el('button','primary','Check my answers'),again=el('button','','Start again'),sc=el('b','');
-    all.type='checkbox';al.style.cssText='display:flex;gap:6px;align-items:center';al.append(all,document.createTextNode('Show all answers'));
+    const was=box.classList.contains('qfull');box.textContent='';
+    const rs=qList().map((q,i)=>qRender(q,i+1,{shufO:cur.shufO})),btns=[],bar=el('div','grp'),all=el('input'),al=el('label','lbl'),ck=el('button','primary','Check my answers'),again=el('button','','Start again'),sc=el('b',''),fsb=el('button','','Full screen'),xb=el('button','','Exit full screen'),nav=el('div','qnav'),bk=el('button','','Back'),nx=el('button','primary','Next'),ct=el('b',''),ol=el('label','lbl'),one=el('input');
+    let idx=0;
+    one.type='checkbox';one.checked=cur.fsOne!==false;ol.style.cssText=al.style.cssText='display:flex;gap:6px;align-items:center';ol.append(one,document.createTextNode('Full screen: one question at a time'));
+    const isFull=()=>box.classList.contains('qfull');
+    const slide=()=>{const s=isFull()&&one.checked;rs.forEach((r,i)=>r.node.hidden=s&&i!==idx);nav.hidden=!s;ct.textContent=rs.length?(idx+1)+' / '+rs.length:'';bk.disabled=idx<=0;nx.disabled=idx>=rs.length-1;xb.hidden=!isFull();fsb.hidden=isFull();ol.hidden=isFull()};
+    const full=on=>{
+      box.classList.toggle('qfull',on);document.body.style.overflow=on?'hidden':'';
+      if(on){try{const r=box.requestFullscreen||box.webkitRequestFullscreen,p=r&&r.call(box);if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+      else{try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen()}catch(e){}}
+      slide();box.scrollTop=0;
+    };
+    if(box._fl)document.removeEventListener('fullscreenchange',box._fl);if(box._kd)document.removeEventListener('keydown',box._kd);
+    box._fl=()=>{if(!box.isConnected){document.removeEventListener('fullscreenchange',box._fl);return}if(!document.fullscreenElement&&isFull())full(false)};
+    box._kd=e=>{if(!box.isConnected){document.removeEventListener('keydown',box._kd);document.body.style.overflow='';return}if(!isFull())return;
+      if(e.key==='Escape'){full(false);return}
+      if(one.checked&&!/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)){if(e.key==='ArrowRight'){e.preventDefault();nx.onclick()}else if(e.key==='ArrowLeft'){e.preventDefault();bk.onclick()}}};
+    document.addEventListener('fullscreenchange',box._fl);document.addEventListener('keydown',box._kd);
+    all.type='checkbox';al.append(all,document.createTextNode('Show all answers'));
     all.onchange=()=>rs.forEach((r,i)=>{r.qa.hidden=!all.checked;btns[i].textContent=all.checked?'Hide answer':'Show answer'});
     ck.onclick=()=>{let n=0;rs.forEach(r=>{const v=!!r.ok();if(v)n++;r.mark(v)});sc.textContent='Score: '+n+' / '+rs.length};
-    again.onclick=()=>play(box);bar.append(al,ck,again,sc);box.append(bar);
+    again.onclick=()=>play(box);fsb.onclick=()=>full(true);xb.onclick=()=>full(false);
+    one.onchange=()=>{cur.fsOne=one.checked;chg();slide()};
+    bk.onclick=()=>{if(idx>0){idx--;slide();box.scrollTop=0}};nx.onclick=()=>{if(idx<rs.length-1){idx++;slide();box.scrollTop=0}};
+    nav.append(bk,ct,nx);bar.append(al,ck,again,sc,ol,fsb,xb);box.append(bar,nav);
     if(!rs.length)box.append(el('p','lbl','No complete questions yet. Go to Edit questions and finish at least one.'));
-    rs.forEach(r=>{const b=el('button','','Show answer');b.onclick=()=>{r.qa.hidden=!r.qa.hidden;b.textContent=r.qa.hidden?'Show answer':'Hide answer'};btns.push(b);r.node.insertBefore(b,r.qa);box.append(r.node)});
+    rs.forEach(r=>{const b=el('button','','Show answer'),c1=el('button','','Check this question');b.onclick=()=>{r.qa.hidden=!r.qa.hidden;b.textContent=r.qa.hidden?'Show answer':'Hide answer'};c1.onclick=()=>r.mark(!!r.ok());btns.push(b);r.node.insertBefore(c1,r.qa);r.node.insertBefore(b,r.qa);box.append(r.node)});
+    if(was)box.classList.add('qfull');slide();
   };
   const txt=(v,ph,fn,tag)=>{const i=el(tag||'input');i.value=v||'';i.placeholder=ph;i.setAttribute('aria-label',ph);i.oninput=()=>{fn(i.value);chg()};return i};
   const edQ=(q,i)=>{
