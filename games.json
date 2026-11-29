@@ -3636,6 +3636,25 @@
 }
 }
 ]
+},
+{
+"id": "gtquiz",
+"group": "Classroom tools",
+"title": "Quiz and worksheet maker",
+"blocks": [
+{
+"t": "p",
+"x": "Build quizzes and worksheets with multiple choice, true or false, question and answer, fill in the blank, matching (word to word, word to picture, picture to word) and put-in-order questions. Show or hide the answers, try the quiz on screen with a score, or print a worksheet with an optional answer key."
+},
+{
+"t": "note",
+"x": "Browser storage is about 5 MB. Quizzes are saved in this browser only, and photos are stored as data URLs, which fill that space quickly. The space is shared with your lesson plans and word categories. Use emoji instead of photos where you can, keep photos few and small, and press Export to save a backup file you can Import later or share with other teachers."
+},
+{
+"t": "tool",
+"id": "quiz"
+}
+]
 }
 ]
 }
