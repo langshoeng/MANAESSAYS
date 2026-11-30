@@ -1793,12 +1793,13 @@ function toolWords(b){
   const sel=el('select');sel.setAttribute('aria-label','Category');
   const fillSel=v=>{sel.textContent='';Object.keys(b.themes).forEach(k=>sel.append(new Option(k,'b:'+k)));wcGet().forEach(c=>sel.append(new Option(c.name+' (mine)','c:'+c.id)));if(v&&[...sel.options].some(o=>o.value===v))sel.value=v};
   const list=()=>{const v=sel.value;if(v.startsWith('c:')){const c=wcGet().find(x=>x.id===v.slice(2));return c?c.words.map(norm):[]}return (b.themes[v.slice(2)]||[]).map(norm)};
-  let pool=[],cur=null,hist=[],hid=false,rev=false;
+  let pool=[],cur=null,hist=[],hp=[],pos=-1,hid=false,rev=false;
   const card=el('div','gcard'),body=el('div','gbody'),cx=el('button','gcx','Exit');card.append(body,cx);
   const info=el('p','lbl','');
   const fm=el('select');fm.setAttribute('aria-label','What the card shows');[['both','Picture and word'],['pic','Picture only'],['word','Word only']].forEach(([v,t])=>fm.append(new Option(t,v)));fm.value=st.fm||'both';
+  const od=el('select');od.setAttribute('aria-label','Order of the words');[['rand','Random order'],['list','In list order']].forEach(([v,t])=>od.append(new Option(t,v)));od.value=st.od||'rand';
   const show=()=>{
-    body.textContent='';info.textContent=pool.length+' words left in this category';
+    body.textContent='';info.textContent=od.value==='list'?(cur?'Word '+(pos+1)+' of '+list().length:list().length+' words in this category, shown in list order'):pool.length+' words left in this category';
     if(!cur){body.append(el('div','gword','Press Next word'));return}
     if(hid){body.append(el('div','gword','Hidden. Press Show word.'));return}
     const v=gVis(cur);let m=fm.value;if(m==='pic'&&!v)m='both';
@@ -1806,12 +1807,16 @@ function toolWords(b){
     if(m==='pic'&&!rev){body.append(el('div','gword gq','?'),el('div','lbl','Tap the card to show the word'))}else body.append(el('div','gword',cur.w));
   };
   const nx=el('button','primary','Next word'),bk=el('button','','Back'),hd=el('button','','Hide word'),fs=el('button','','Full screen');
-  const next=()=>{if(!pool.length)pool=shuffle(list().slice());if(!pool.length){toast('This category has no words yet.');return}cur=pool.pop();hist.push(cur);if(hist.length>60)hist.shift();hid=false;rev=false;hd.textContent='Hide word';show()};
+  const next=()=>{const l=list();if(!l.length){toast('This category has no words yet.');return}
+    if(od.value==='list'){const wrap=pos>=l.length-1;pos=wrap?0:pos+1;if(wrap&&cur&&l.length>1)toast('Back to the first word.');cur=l[pos]}
+    else{if(!pool.length)pool=shuffle(l.slice());cur=pool.pop();pos=-1}
+    hist.push(cur);hp.push(pos);if(hist.length>60){hist.shift();hp.shift()}hid=false;rev=false;hd.textContent='Hide word';show()};
   nx.onclick=next;
-  bk.onclick=()=>{if(hist.length>1){hist.pop();cur=hist[hist.length-1];hid=false;rev=false;hd.textContent='Hide word';show()}};
+  bk.onclick=()=>{if(hist.length>1){hist.pop();hp.pop();cur=hist[hist.length-1];pos=hp[hp.length-1];hid=false;rev=false;hd.textContent='Hide word';show()}};
   hd.onclick=()=>{if(!cur)return;hid=!hid;hd.textContent=hid?'Show word':'Hide word';show()};
   fm.onchange=()=>{st.fm=fm.value;save();rev=false;show()};
-  sel.onchange=()=>{st.cat=sel.value;save();pool=[];cur=null;hist=[];hid=false;rev=false;hd.textContent='Hide word';show()};
+  od.onchange=()=>{st.od=od.value;save();pool=[];cur=null;hist=[];hp=[];pos=-1;hid=false;rev=false;hd.textContent='Hide word';show()};
+  sel.onchange=()=>{st.cat=sel.value;save();pool=[];cur=null;hist=[];hp=[];pos=-1;hid=false;rev=false;hd.textContent='Hide word';show()};
   card.onclick=()=>{
     if(!cur||hid)return;
     if(fm.value==='pic'&&!rev&&gVis(cur)){rev=true;show();return}
@@ -1898,7 +1903,7 @@ function toolWords(b){
     fr.readAsText(f);imp.value='';
   };
   mg.append(bn,be,bp,bx,bi,imp);
-  const r1=el('div','grp');r1.append(sel,nx,bk,hd,fm,fs);
+  const r1=el('div','grp');r1.append(sel,nx,bk,hd,fm,od,fs);
   fillSel(st.cat);
   main.append(r1,card,info,det);w.append(main,ed);show();return w;
 }
