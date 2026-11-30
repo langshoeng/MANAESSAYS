@@ -288,7 +288,7 @@ details.st summary{font-weight:600;cursor:pointer}
 .wvis .gimg{width:100%;height:100%;max-height:none;object-fit:cover;border-radius:0}
 .wprint{display:grid;grid-template-columns:repeat(2,1fr)}
 .wpc{border:1px dashed #888;height:62mm;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3mm;padding:4mm;break-inside:avoid;text-align:center;color:#000;background:#fff}
-.wpc .gemo{font-size:52px}
+.wbig{background:#fff;color:#000}.wbc{height:95vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6vh;padding:4vh 4vw;text-align:center;break-after:page;page-break-after:always;overflow:hidden;color:#000;background:#fff}.wbc:last-child{break-after:auto;page-break-after:auto}.wbc .gemo{font-size:45vh;line-height:1}.wbc .gimg{max-height:62vh;max-width:90%;object-fit:contain}.wbc .gword{font:700 min(22vh,16vw) Georgia,serif;line-height:1.1}.wpc .gemo{font-size:52px}
 .wpc .gimg{max-height:32mm}
 .wpc .gword{font:600 20pt Georgia,serif}
 #bAudio input[type=checkbox]{width:auto;min-height:0}
@@ -1875,7 +1875,7 @@ function toolWords(b){
     window.scrollTo(0,0);
   };
   /* manage, print, export, import */
-  const det=el('details'),mg=el('div','grp'),bn=el('button','','New category'),be=el('button','','Edit this category'),bp=el('button','','Print cards'),bx=el('button','','Export my categories'),bi=el('button','','Import categories'),imp=el('input');
+  const det=el('details'),mg=el('div','grp'),bn=el('button','','New category'),be=el('button','','Edit this category'),bp=el('button','','Print cards (several per page)'),b1=el('button','','Print one card per page'),pg=el('select'),bx=el('button','','Export my categories'),bi=el('button','','Import categories'),imp=el('input');
   det.append(el('summary','','Manage categories and print cards'),mg);
   bn.onclick=()=>openEd(null,null);
   be.onclick=()=>{const v=sel.value;if(v.startsWith('c:')){const c=wcGet().find(x=>x.id===v.slice(2));if(c)openEd(c)}else openEd(null,{name:v.slice(2)+' (copy)',words:list().map(x=>Object.assign({},x))})};
@@ -1883,6 +1883,13 @@ function toolWords(b){
     const items=list();if(!items.length){toast('This category has no words.');return}
     const c=el('div','bprint wprint');
     items.forEach(it=>{const v=gVis(it),m=fm.value,cd=el('div','wpc');if(m!=='word'&&v)cd.append(v.img?gImg(v.img):el('div','gemo',v.e));if(!(m==='pic'&&v))cd.append(el('div','gword',it.w));c.append(cd)});
+    printNode(c);
+  };
+  pg.setAttribute('aria-label','Page direction for one card per page');[['landscape','Landscape'],['portrait','Portrait']].forEach(([v,t])=>pg.append(new Option(t,v)));pg.value=st.pg||'landscape';pg.onchange=()=>{st.pg=pg.value;save()};
+  b1.onclick=()=>{
+    const items=list();if(!items.length){toast('This category has no words.');return}
+    const c=el('div','bprint wbig'),sty=el('style','',"@page{size:"+pg.value+";margin:10mm}");c.append(sty);
+    items.forEach(it=>{const v=gVis(it),m=fm.value,cd=el('div','wbc');if(m!=='word'&&v)cd.append(v.img?gImg(v.img):el('div','gemo',v.e));if(!(m==='pic'&&v))cd.append(el('div','gword',it.w));c.append(cd)});
     printNode(c);
   };
   bx.onclick=()=>{const a=wcGet();if(!a.length){toast('You have no categories of your own yet.');return}dlBlob(new Blob([JSON.stringify({type:'word-cards',categories:a},null,1)],{type:'application/json'}),'my-word-categories.json')};
@@ -1902,7 +1909,7 @@ function toolWords(b){
     }catch(e){toast('Could not read that file.')}};
     fr.readAsText(f);imp.value='';
   };
-  mg.append(bn,be,bp,bx,bi,imp);
+  mg.append(bn,be,bp,b1,pg,bx,bi,imp);
   const r1=el('div','grp');r1.append(sel,nx,bk,hd,fm,od,fs);
   fillSel(st.cat);
   main.append(r1,card,info,det);w.append(main,ed);show();return w;
