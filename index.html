@@ -248,7 +248,7 @@ details.st summary{font-weight:600;cursor:pointer}
 #pgNav button{flex:1}
 .gt{position:relative}
 .gstage{position:relative;margin:12px 0}
-.gwheel{position:relative;width:min(100%,380px);margin:0 auto}
+.gwheel{position:relative;width:min(100%,380px);margin:0 auto}.gpfull{display:none}.gpfull.on{display:flex;position:fixed;inset:0;z-index:55;background:var(--bg);flex-direction:column;align-items:center;justify-content:center;gap:2vh;padding:2vh 3vw;overflow:auto}.gpfull .gstage{width:100%;margin:0}.gpfull .gwheel{width:min(62vh,90vw)}.gpfull .gptr{border-left-width:22px;border-right-width:22px;border-top-width:44px}.gpfull .greel{width:min(340px,48vw);margin:7vh auto;transform:scale(1.8)}.gpfull .grace{width:94%;margin:0 auto;font-size:1.3rem}.gpfull .primary{font-size:1.6rem;padding:12px 44px}.gpfull .gbig{font-size:clamp(2.4rem,9vw,6rem);border:0;min-height:0;padding:1vh 3vw;margin:0}.gpx{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px}
 .gwheel canvas{display:block;width:100%;height:auto;aspect-ratio:1}
 .gptr{position:absolute;top:-4px;left:50%;transform:translateX(-50%);border-left:13px solid transparent;border-right:13px solid transparent;border-top:26px solid var(--accent);filter:drop-shadow(0 2px 2px rgba(0,0,0,.45));z-index:2}
 .greel{position:relative;height:132px;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
@@ -1433,7 +1433,7 @@ function toolPicker(){
   const rem=el('input'),snd=el('input'),gfun=el('input');rem.type=snd.type=gfun.type='checkbox';
   rem.checked=st.rem!==false;snd.checked=st.snd!==false;gfun.checked=st.gfun!==false;
   const lbl=(t,c)=>{const l=el('label','lbl');l.style.display='flex';l.style.gap='6px';l.style.alignItems='center';l.append(c,document.createTextNode(t));return l};
-  let left=[],hist=[],locked=false;
+  let left=[],hist=[],locked=false;const pfull=()=>ov.classList.contains('on');
   const info=el('p','lbl',''),big=el('div','gbig','Press the button to pick someone'),stage=el('div','gstage');big.setAttribute('aria-live','polite');
   const upd=()=>{const n=names().length;info.textContent=rem.checked?left.length+' of '+n+' names left'+(hist.length?'. Picked so far: '+hist.join(', '):''):n+' names ready'};
   const reset=()=>{left=shuffle(names());hist=[];upd()};
@@ -1453,7 +1453,7 @@ function toolPicker(){
   const reveal=c=>{
     if(rem.checked)left.splice(left.indexOf(c.name),1);hist.push(c.name);upd();
     big.textContent=c.name;big.classList.remove('gpop');void big.offsetWidth;big.classList.add('gpop');
-    win();try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}gConfetti(stage.hidden?w:stage);
+    win();try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}gConfetti(stage.hidden?(pfull()?ov:w):stage);
   };
   /* wheel */
   const COL=['#c62828','#ef6c00','#2e7d32','#00838f','#1565c0','#6a1b9a','#ad1457','#4e342e','#37474f','#558b2f'];
@@ -1461,16 +1461,16 @@ function toolPicker(){
   const wcv=el('canvas'),wbox=el('div','gwheel');wcv.setAttribute('role','img');wcv.setAttribute('aria-label','Name wheel');wbox.append(wcv,el('div','gptr'));
   let wl=[],ang=0;
   const drawWheel=hl=>{
-    const S=380,dpr=Math.min(window.devicePixelRatio||1,3);if(wcv.width!==S*dpr){wcv.width=S*dpr;wcv.height=S*dpr}
+    const S=pfull()?Math.max(380,Math.min(1000,Math.round(Math.min(innerHeight*.62,innerWidth*.9)))):380,k=S/380,dpr=Math.min(window.devicePixelRatio||1,3);if(wcv.width!==S*dpr){wcv.width=S*dpr;wcv.height=S*dpr}
     const x=wcv.getContext('2d');if(!x)return;x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,S,S);
     const n=Math.max(wl.length,1),seg=2*Math.PI/n,R=S/2-6;x.save();x.translate(S/2,S/2);
     (wl.length?wl:['']).forEach((nm,i)=>{
       const a=-Math.PI/2+ang+i*seg;x.globalAlpha=hl==null||hl===i?1:.3;
-      x.beginPath();x.moveTo(0,0);x.arc(0,0,R,a,a+seg);x.closePath();x.fillStyle=wl.length?col(i,n):'#546e7a';x.fill();x.strokeStyle='#fff';x.lineWidth=2;x.stroke();
-      if(nm){x.save();x.rotate(a+seg/2);x.fillStyle='#fff';x.textAlign='right';x.textBaseline='middle';x.font='600 '+(n<=8?20:n<=14?16:n<=20?13:11)+'px sans-serif';
-        let t=nm;while(t.length>2&&x.measureText(t).width>R-34)t=t.slice(0,-2)+'\u2026';x.fillText(t,R-14,0);x.restore()}
+      x.beginPath();x.moveTo(0,0);x.arc(0,0,R,a,a+seg);x.closePath();x.fillStyle=wl.length?col(i,n):'#546e7a';x.fill();x.strokeStyle='#fff';x.lineWidth=2*k;x.stroke();
+      if(nm){x.save();x.rotate(a+seg/2);x.fillStyle='#fff';x.textAlign='right';x.textBaseline='middle';x.font='600 '+Math.round((n<=8?20:n<=14?16:n<=20?13:11)*k)+'px sans-serif';
+        let t=nm;while(t.length>2&&x.measureText(t).width>R-34*k)t=t.slice(0,-2)+'\u2026';x.fillText(t,R-14*k,0);x.restore()}
     });
-    x.globalAlpha=1;x.beginPath();x.arc(0,0,22,0,7);x.fillStyle='#fff';x.fill();x.strokeStyle='#999';x.lineWidth=2;x.stroke();x.restore();
+    x.globalAlpha=1;x.beginPath();x.arc(0,0,22*k,0,7);x.fillStyle='#fff';x.fill();x.strokeStyle='#999';x.lineWidth=2*k;x.stroke();x.restore();
   };
   const spinWheel=c=>{
     wl=deco(c,24);const n=wl.length,seg=2*Math.PI/n,W=wl.indexOf(c.name),TP=2*Math.PI,a0=ang;
@@ -1523,8 +1523,8 @@ function toolPicker(){
     else if(m==='race'){stage.append(rcont);const l=shuffle(names()).slice(0,parseInt(rsz.value));buildRace(l.length?l:['?'])}
     pk.textContent=labels[m];
   };
-  const pk=el('button','primary','Spin!'),rs=el('button','','Start over');
-  const lock=b=>{locked=b;[pk,rs,gb,mode,rsz,ta].forEach(x=>{x.disabled=b})};
+  const pk=el('button','primary','Spin!'),rs=el('button','','Start over'),fsb=el('button','','Full screen');
+  const lock=b=>{locked=b;[pk,rs,gb,mode,rsz,ta,fsb].forEach(x=>{x.disabled=b})};
   pk.onclick=()=>{
     if(locked)return;const c=choose();if(!c)return;
     big.textContent='Who will it be?';lock(true);
@@ -1535,7 +1535,7 @@ function toolPicker(){
   mode.onchange=()=>{st.mode=mode.value;save();idle()};rsz.onchange=()=>{st.rsz=rsz.value;save();idle()};
   rem.onchange=()=>{st.rem=rem.checked;save();reset()};snd.onchange=()=>{st.snd=snd.checked;save()};
   const o1=el('div','grp');o1.append(mode,rsz,lbl('Remove names once picked',rem),lbl('Sound',snd));
-  const r1=el('div','grp');r1.append(pk,rs);
+  const r1=el('div','grp');r1.append(pk,rs,fsb);
   /* groups: names are dealt out one by one */
   const gn=el('input');gn.type='number';gn.min=2;gn.max=10;gn.value=st.gsize||3;gn.setAttribute('aria-label','Learners per group');gn.style.width='70px';gn.onchange=()=>{st.gsize=gn.value;save()};
   const gb=el('button','','Make groups'),gout=el('div'),ANI=['Tigers','Dolphins','Eagles','Pandas','Lions','Elephants','Monkeys','Turtles','Sharks','Owls','Rabbits','Giraffes','Bears','Foxes','Parrots','Crocodiles'];
@@ -1552,7 +1552,24 @@ function toolPicker(){
   };
   const r2=el('div','grp');r2.append(el('span','lbl','Learners per group'),gn,lbl('Fun group names',gfun),gb);
   gfun.onchange=()=>{st.gfun=gfun.checked;save()};
-  w.append(ta,o1,r1,stage,big,info,el('h3','','Random groups'),r2,gout);reset();idle();return w;
+  /* full screen: only the wheel (or other stage), the main button and the result */
+  const ov=el('div','gpfull'),xb=el('button','gpx','Exit full screen'),mk=[0,1,2].map(()=>document.createComment(''));
+  const gfull=on=>{
+    if(on===pfull())return;
+    if(on){stage.before(mk[0]);pk.before(mk[1]);big.before(mk[2]);ov.append(xb,stage,pk,big)}
+    else{mk[0].replaceWith(stage);mk[1].replaceWith(pk);mk[2].replaceWith(big)}
+    ov.classList.toggle('on',on);document.body.style.overflow=on?'hidden':'';fsb.textContent=on?'Exit full screen':'Full screen';
+    if(on){try{const r=ov.requestFullscreen||ov.webkitRequestFullscreen,p=r&&r.call(ov);if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+    else{try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen()}catch(e){}}
+    if(mode.value==='wheel')drawWheel();
+  };
+  fsb.onclick=()=>{if(!locked)gfull(!pfull())};xb.onclick=()=>gfull(false);
+  const pfl=()=>{if(!w.isConnected){document.removeEventListener('fullscreenchange',pfl);document.body.style.overflow='';return}if(!document.fullscreenElement&&pfull())gfull(false)};
+  document.addEventListener('fullscreenchange',pfl);
+  const pkd=e=>{if(!w.isConnected){document.removeEventListener('keydown',pkd);return}if(!pfull())return;
+    if(e.key==='Escape')gfull(false);else if((e.key===' '||e.key==='Enter')&&document.activeElement!==pk&&document.activeElement!==xb){e.preventDefault();pk.click()}};
+  document.addEventListener('keydown',pkd);
+  w.append(ta,o1,r1,stage,big,info,el('h3','','Random groups'),r2,gout,ov);reset();idle();return w;
 }
 function toolTeams(){
   const st=prefs.gt=prefs.gt||{};st.teams=st.teams||[{n:'Team 1',s:0},{n:'Team 2',s:0}];
