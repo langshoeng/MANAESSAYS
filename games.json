@@ -22,39 +22,47 @@
 "rows": [
 [
 "Warm up the class",
-"Simon Says, Two Truths and a Lie, Find Someone Who, Learning Names, Stand in a Line"
+"Simon Says, Two Truths and a Lie, Find Someone Who, Learning Names, Stand in a Line, Change Places If..., Four Corners, Mingle and Freeze, Ball Toss Questions, Touch Something..., Buzz, Rock-Paper-Scissors Champion"
+],
+[
+"Get learners moving and energized",
+"Change Places If..., Four Corners, Mingle and Freeze, Touch Something..., Rock-Paper-Scissors Champion, Slap the Board, Vocabulary Scavenger Hunt, Run to True or False, Blindfold Obstacle Course"
+],
+[
+"Brainstorm ideas and think creatively",
+"Think-Pair-Share, Brainstorm Race, Silent Brainwriting, Alternative Uses, Gallery Walk, Rank It, Fortunately / Unfortunately, Invent a Product and Pitch It"
 ],
 [
 "Practise speaking",
-"Charades, 20 Questions, Hot Seat, Taboo, Spot the Difference, Story Chain, Liar!, Slowly Reveal a Picture, What Would You Take?"
+"Charades, 20 Questions, Hot Seat, Taboo, Spot the Difference, Story Chain, Liar!, Slowly Reveal a Picture, What Would You Take?, Backs to the Board, Just a Minute, Speed Chatting (Inside-Outside Circle), Would You Rather?, Who Am I? (Name on the Back), Think-Pair-Share"
 ],
 [
 "Learn or revise vocabulary",
-"Bingo, Word Chain, Odd One Out, Memory, Board Race, Stop the Bus, Kim's Memory Game, Feely Game, Mime an Adverb"
+"Bingo, Word Chain, Odd One Out, Memory, Board Race, Stop the Bus, Kim's Memory Game, Feely Game, Mime an Adverb, Slap the Board, Vocabulary Scavenger Hunt, Pass the Bomb, Anagram Race, Word Ladder, Brainstorm Race"
 ],
 [
 "Practise grammar",
-"Sentence Auction, Error Correction Relay, Scrambled Sentences, Market Memory Chain, Alibis, Paper Fortune-Teller, Where's the Mouse?"
+"Sentence Auction, Error Correction Relay, Scrambled Sentences, Market Memory Chain, Alibis, Paper Fortune-Teller, Where's the Mouse?, Living Sentences, If Chain, Question Tennis, Roll and Make Sentences, Blindfold Obstacle Course, Fortunately / Unfortunately"
 ],
 [
 "Practise listening",
-"Running Dictation, Telephone, Listen and Draw, Repeat It If It Is True, Listen for the Difference, Act Out a Story, Put the Story in Order"
+"Running Dictation, Telephone, Listen and Draw, Repeat It If It Is True, Listen for the Difference, Act Out a Story, Put the Story in Order, Dictogloss, Follow the Route, Run to True or False"
 ],
 [
 "Practise writing",
-"True and False Sentences, Story Consequences, Bouncing Stories, What's in His Pocket?"
+"True and False Sentences, Story Consequences, Bouncing Stories, What's in His Pocket?, Silent Chat (Written Conversation), 50-Word Story (Mini-Saga), Problem Page (Dear Teacher), Silent Brainwriting"
 ],
 [
 "Spelling",
-"Hangman, Running Dictation, Stop the Bus"
+"Hangman, Running Dictation, Stop the Bus, Anagram Race, Word Ladder"
 ],
 [
 "Self-study at home",
-"Word Sun, Mind Map, Folding Vocabulary Book"
+"Word Sun, Mind Map, Folding Vocabulary Book, Label Your Home, Shadowing"
 ],
 [
 "Review at the end of a unit",
-"Jeopardy-style Quiz, Quiz-Quiz-Trade"
+"Jeopardy-style Quiz, Quiz-Quiz-Trade, Snowball Questions, Pass the Parcel Review, 3-2-1 Exit Ticket, Gallery Walk"
 ]
 ]
 },
@@ -517,6 +525,522 @@
 {
 "t": "note",
 "x": "Teacher tip: Model the question first, so that learners use English instead of just showing fingers."
+}
+]
+},
+{
+"id": "gchange",
+"group": "Warm-ups and energizers",
+"title": "Change Places If...",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Speaking, listening, vocabulary, present simple"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "All levels"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "5 to 10 minutes"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Circle (whole class)"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "Chairs or marked spots on the floor, one fewer than the number of learners"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"Learners sit in a circle. One learner stands in the middle with no chair.",
+"The learner in the middle says \"Change places if you ...\" and finishes the sentence with something true about some of the class.",
+"Everyone for whom it is true must stand up and move to a different chair. The learner in the middle also tries to find a chair.",
+"The learner left without a chair is the new person in the middle."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"Change places if you have a brother or sister.",
+"Change places if you are wearing something white.",
+"Change places if you like noodles.",
+"Change places if you walked to school today."
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"Use grammar: Change places if you went to the market yesterday / you have never flown / you can swim.",
+"Use vocabulary from the unit: Change places if you like (a food, a sport, a job).",
+"No chairs? Use paper spots, or let learners just swap standing places."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: Make a rule that you cannot move to the seat right next to you, so learners really have to cross the circle."
+}
+]
+},
+{
+"id": "gcorners",
+"group": "Warm-ups and energizers",
+"title": "Four Corners",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Speaking, listening, opinions, vocabulary"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "Elementary and above"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "10 to 15 minutes"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Whole class"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "Four signs (A, B, C, D or Agree / Disagree / Strongly agree / Strongly disagree)"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"Put one sign in each corner of the room.",
+"Read a question or statement. Learners think quietly for a few seconds, then walk to the corner that matches their answer.",
+"In their corner, learners tell each other why they chose it. Then one learner from each corner explains to the class.",
+"Learners may change corners if someone persuades them. Ask a new question and repeat."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"Which is your favourite season: A rainy season, B hot season, C cool season, D I like all of them?",
+"Homework is useful. Agree or disagree?",
+"Which is the most important for learning English: A speaking, B reading, C listening, D writing?",
+"Which sentence is correct? A, B, C or D (use it as a grammar quiz)."
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"Use it as a quiz: put answers in the corners and let learners run to the right one.",
+"Ask learners to give their reason using because: I chose B because ...",
+"Learners write the questions for the next round."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: Insist on one reason in a full sentence in each corner. Then it is a speaking activity, not just a movement game."
+}
+]
+},
+{
+"id": "gmingle",
+"group": "Warm-ups and energizers",
+"title": "Mingle and Freeze",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Speaking, listening, question forms"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "All levels"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "5 to 10 minutes"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Whole class"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "None (a clap or a drum for the signal)"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"Learners walk around the room freely.",
+"When you clap or call \"Freeze!\", learners stop and turn to the nearest person (make pairs or threes).",
+"Give a topic or a question. The pairs talk for 30 to 60 seconds.",
+"Clap again. Learners walk, then freeze with new partners and a new question."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"What did you eat for breakfast?",
+"What is your favourite place in Cambodia and why?",
+"Tell your partner about your weekend.",
+"What are you good at?"
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"For beginners, write a question and a model answer on the board first.",
+"Ask learners to find someone with the same answer to your question.",
+"Use the target grammar of the lesson for every question."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: Say \"Freeze\" while learners are in motion and count to five to make pairs quickly, so the activity keeps its energy."
+}
+]
+},
+{
+"id": "gball",
+"group": "Warm-ups and energizers",
+"title": "Ball Toss Questions",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Speaking, listening, question forms, vocabulary"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "All levels"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "5 to 10 minutes"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Circle or groups of 6 to 8"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "A soft ball, or paper rolled into a ball"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"Learners stand in a circle. Say a question or a prompt and throw the ball to one learner.",
+"That learner answers, then asks any question to another learner and throws the ball to them.",
+"Continue until everyone has had the ball at least once.",
+"Stop the game with a surprise rule: the learner holding the ball when you clap must give an extra answer."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"What is your name? How old are you?",
+"What did you do last night?",
+"Name three kinds of fruit.",
+"What would you do if you won a lot of money?"
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"Vocabulary version: say a category (animals, jobs, colours) and each learner gives one new word as the ball is thrown.",
+"Grammar version: say a verb and the learner says the past tense.",
+"Learners must make eye contact and say the name of the person they throw to."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: Throw underarm and gently. In a small room or a big class, pass the ball instead of throwing it."
+}
+]
+},
+{
+"id": "gtouch",
+"group": "Warm-ups and energizers",
+"title": "Touch Something...",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Listening, vocabulary (colours, shapes, materials, classroom objects), imperatives"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "Beginner"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "5 to 10 minutes"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Whole class or teams"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "None"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"Learners stand up. Give a command: \"Touch something blue.\"",
+"Learners quickly walk and touch an object that fits the description.",
+"Give more difficult commands as learners get faster.",
+"The last learner to touch something, or anyone touching the wrong thing, loses a point."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"Touch something blue / round / made of wood / soft.",
+"Touch something that begins with the letter B.",
+"Touch something bigger than your hand.",
+"Touch three things that are in your bag."
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"Run to the board and touch the picture or word you hear.",
+"Use prepositions: Touch something under a table / next to the door.",
+"Learners take turns giving the commands."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: Ask each time, \"What did you touch?\" so learners say a full sentence, such as \"I touched a blue pen.\""
+}
+]
+},
+{
+"id": "gbuzz",
+"group": "Warm-ups and energizers",
+"title": "Buzz (Counting Game)",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Listening, numbers, concentration"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "Beginner and above"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "5 to 10 minutes"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Circle or rows"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "None"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"Choose a special number, such as 3. Learners count in turn: one, two, ...",
+"Instead of any number that contains 3 or is a multiple of 3, learners say \"Buzz\".",
+"A learner who makes a mistake or hesitates sits down, or the group starts again from one.",
+"Make the game harder by adding a second number (for example 5 is \"Fizz\")."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"With 3: one, two, Buzz, four, five, Buzz, seven, eight, Buzz, ten.",
+"With 7: say Buzz for 7, 14, 17, 21 and 27.",
+"Count in tens or in even numbers only to practise numbers and pronunciation."
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"Use a word instead of a number: say \"Buzz\" for any name of an animal.",
+"Count backwards from 30.",
+"Use teams and give a point to the team that gets furthest without a mistake."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: Write the numbers on the board for the first round, then clean them off so learners listen instead of read."
+}
+]
+},
+{
+"id": "grpsc",
+"group": "Warm-ups and energizers",
+"title": "Rock-Paper-Scissors Champion",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Speaking, vocabulary, question forms"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "All levels"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "10 minutes"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Whole class in pairs"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "None"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"Draw four stages on the board: egg, chick, chicken, champion. Everyone starts as an egg and crouches.",
+"Learners find a partner at the same stage and play rock-paper-scissors, saying a target phrase.",
+"The winner moves up one stage. The loser stays at that stage and finds another partner at the same stage.",
+"The first learner to reach champion wins. Let champions stand and cheer for the others."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"Say \"Hello, how are you?\" before you play.",
+"Say a target question and answer, such as \"What's your name?\" \"My name is ...\".",
+"Say a vocabulary word from the lesson before every round."
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"Use the stages of the week or of a story instead: baby, child, teenager, adult.",
+"The winner must ask a question from a list on the board, and the loser must answer it.",
+"Play in teams and give the winning team a point."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: Choose the phrase learners must say each round. It keeps the practice focused while the learners enjoy the game."
 }
 ]
 },
@@ -1166,6 +1690,962 @@
 ]
 },
 {
+"id": "gbacks",
+"group": "Speaking games",
+"title": "Backs to the Board",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Speaking, vocabulary, describing"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "All levels"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "10 to 15 minutes"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Two teams"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "A board and chalk or marker"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"Two learners, one from each team, sit with their backs to the board.",
+"Write a word on the board. Their teams describe it with words, examples or synonyms, but they must not say the word itself.",
+"The first learner to say the word wins a point for their team.",
+"Two new learners take the seats."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"Word: farmer. Team says: This person grows rice and vegetables.",
+"Word: angry. Team says: You feel this when someone breaks your phone.",
+"Word: yesterday. Team says: It is the day before today."
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"Describe in the target tense or with a given structure, such as \"It is used for ...\".",
+"Allow only one word, or only a drawing, as a clue.",
+"Learners write the words themselves in groups."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: Choose words from the current unit so the descriptions recycle the new vocabulary and the game also works as a review."
+}
+]
+},
+{
+"id": "gjam",
+"group": "Speaking games",
+"title": "Just a Minute",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Speaking, fluency"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "Elementary to intermediate"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "10 to 15 minutes"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Pairs or groups of 4"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "A timer (see the Team scoreboard and timer tool)"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"Choose a simple topic and write it on the board or on cards.",
+"One learner speaks about the topic for one minute (30 seconds for beginners) without stopping.",
+"The partner or group listens and counts hesitations, repeated words or mother tongue words.",
+"Change roles and topics. The learner with the fewest mistakes or the longest speech wins."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"My favourite food.",
+"A day I will never forget.",
+"The best place to live.",
+"How to make a cup of tea / how to get to school."
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"Give two minutes to stronger learners.",
+"Add the rule: no \"umm\" or \"er\".",
+"Speak again about the same topic to a new partner and try to improve (the 4-3-2 technique: 4 minutes, 3 minutes, 2 minutes)."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: Give learners one minute to plan with notes (not full sentences) before they speak. This lowers anxiety and improves their speech."
+}
+]
+},
+{
+"id": "gspeed",
+"group": "Speaking games",
+"title": "Speed Chatting (Inside-Outside Circle)",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Speaking, question forms, listening"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "Elementary and above"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "15 minutes"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Two circles or two rows facing each other"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "Question prompts on the board or on cards"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"Make two circles: an inner circle facing out and an outer circle facing in, so each learner faces a partner. (In a small room, use two rows.)",
+"Show a question. Partners ask and answer it, for about one minute.",
+"Call \"Move!\" The outer circle (or one row) moves one place to the right, so everyone has a new partner.",
+"Show a new question and repeat for five to eight rounds."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"What do you usually do on Sunday?",
+"Describe your best friend.",
+"Where would you like to travel and why?",
+"Tell me about a time you were very happy."
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"Give each learner a different card, so there are many questions at once.",
+"Ask learners to remember one new thing about each partner and report it at the end.",
+"Use a topic related to the new unit."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: This works well for large classes: everyone speaks at the same time, and you can walk around and listen."
+}
+]
+},
+{
+"id": "grather",
+"group": "Speaking games",
+"title": "Would You Rather?",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Speaking, opinions, comparatives"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "Elementary and above"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "10 minutes"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Pairs or whole class"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "None (questions on the board or cards)"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"Read or write a would you rather question with two choices.",
+"Learners decide silently and then tell a partner their choice and one reason.",
+"Ask a few learners to share. The class can also move to two sides of the room, one side for each choice.",
+"Give a new question and repeat."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"Would you rather live in a city or in the countryside?",
+"Would you rather be able to fly or to be invisible?",
+"Would you rather have lunch with a famous singer or a famous footballer?",
+"Would you rather study at night or in the morning?"
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"Learners write their own questions in pairs and ask another pair.",
+"Practise the structure: I would rather ... because it is more ... than ...",
+"Make it a short debate: each side gives two reasons."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: Choose choices where both options are positive or both are difficult, so learners need to give reasons rather than choose the obvious answer."
+}
+]
+},
+{
+"id": "gwhoami",
+"group": "Speaking games",
+"title": "Who Am I? (Name on the Back)",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Speaking, question forms, vocabulary"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "Elementary and above"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "10 to 15 minutes"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Whole class or groups of 6 to 8"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "Pieces of paper or sticky notes, tape"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"Write a word on a piece of paper for each learner: a job, an animal, a famous person or an object. (Do not let the learner see it.)",
+"Attach the paper to the learner's back or forehead.",
+"Learners walk around and ask others yes/no questions to guess who or what they are. Only one question per partner, then they move on.",
+"When a learner guesses correctly, they can sit down or take a new paper."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"Am I a person? Am I an animal? Do I live in Cambodia?",
+"Do I work in a hospital? Do I wear a uniform?",
+"Can you eat me? Am I big? Am I sweet?"
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"Use characters from a story or book that the class has just read.",
+"Learners may ask only questions starting with Is, Do or Can.",
+"Give each group a set of words from one topic (for example jobs)."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: Revise yes/no question forms first. Many learners start with \"What am I?\", which is not answerable by yes or no."
+}
+]
+},
+{
+"id": "gtps",
+"group": "Brainstorming activities",
+"title": "Think-Pair-Share",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Speaking, listening, vocabulary, thinking skills"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "All levels"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "5 to 10 minutes"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Individual, then pairs, then whole class"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "None"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"Ask a question or give a problem. Learners think silently for one minute and write notes.",
+"Learners discuss their ideas with a partner for two minutes.",
+"Pairs share their best idea with the class, or with another pair.",
+"Write the ideas on the board and discuss them together."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"What makes a good friend?",
+"How can we reduce plastic waste at school?",
+"What is the best way to remember new words?",
+"Why do people learn English?"
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"Think-Pair-Square: after pairs, two pairs join to make a group of four.",
+"For beginners, allow notes in the mother tongue and then ask them to say the main idea in English.",
+"Use it before reading or writing: learners think about the topic first."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: The silent thinking time is important, because weaker learners then have ideas ready to share when the pair speaks."
+}
+]
+},
+{
+"id": "gbrainrace",
+"group": "Brainstorming activities",
+"title": "Brainstorm Race",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Vocabulary, spelling, speaking"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "All levels"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "10 to 15 minutes"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Teams of 3 to 5"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "Paper and pens (or a board)"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"Give a topic or category and a time limit (two minutes).",
+"Each team writes as many words or ideas about the topic as possible.",
+"When time is up, teams read their lists aloud. Cross out any word another team also has.",
+"Teams score one point for each word no other team wrote. The team with the most points wins."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"Things you can find in a kitchen.",
+"Words connected with weather.",
+"Reasons to learn English.",
+"Jobs that need a university degree."
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"Use sounds: words that contain the sound /s/.",
+"Use a letter: words that begin with M and are connected to school.",
+"Give extra points for spelling the word correctly or using it in a sentence."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: Run a quick spelling check of the unique words afterwards, so the game also helps learners correct their spelling."
+}
+]
+},
+{
+"id": "gbrainwrite",
+"group": "Brainstorming activities",
+"title": "Silent Brainwriting",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Writing, vocabulary, thinking skills"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "Elementary and above"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "15 minutes"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Groups of 4 to 6"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "Paper (one sheet per learner) and pens"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"Give a topic or problem. Each learner writes it at the top of a sheet and adds two or three ideas.",
+"On the signal, everyone passes their sheet to the person on the right.",
+"Learners read the ideas on the sheet they received and add new ideas, or improve an idea (they may not repeat it).",
+"Continue until each sheet comes back to its first writer. Groups choose the best ideas and share them."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"How can we make our school cleaner?",
+"Ideas for a class party.",
+"How can we help new learners in our class?",
+"How can we use English outside the classroom?"
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"Write the ideas in note form, not sentences, if time is short.",
+"Use a quiet background and no talking, to give shy learners the same chance as others.",
+"Use it before an essay to collect ideas for the paragraphs."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: Use this when a few learners always talk first. Everyone has to write, so every learner contributes."
+}
+]
+},
+{
+"id": "galtuse",
+"group": "Brainstorming activities",
+"title": "Alternative Uses",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Speaking, vocabulary, creative thinking"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "Elementary and above"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "10 minutes"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Pairs or groups of 3 to 4"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "An ordinary object (a pen, a bottle, a brick, a paper cup)"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"Show an ordinary object to the class and say what it is normally used for.",
+"In groups, learners think of as many different uses for it as they can in two minutes.",
+"Groups share their ideas. Write the best and the most unusual ideas on the board.",
+"Vote for the most creative idea."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"A plastic bottle: a flower pot, a bird feeder, a toy boat, a pencil holder.",
+"A newspaper: a hat, a fan, a rain cover, wrapping paper.",
+"A brick: a door stop, a paperweight, a bookend, a step."
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"Learners use the structure: You can use it to + verb / It can be used for + noun.",
+"Change the object each round and keep a count of ideas.",
+"Learners draw their idea and the others guess what it is."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: Accept silly ideas. The point is to say many ideas in English, and funny ideas help the class remember the new words."
+}
+]
+},
+{
+"id": "ggallery",
+"group": "Brainstorming activities",
+"title": "Gallery Walk",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Speaking, reading, writing, thinking skills"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "Elementary and above"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "15 to 20 minutes"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Groups of 3 to 4"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "Large paper or pages on the walls, markers"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"Put several sheets of paper on the walls. Each has a different question or topic at the top.",
+"Groups walk to a sheet, discuss the topic and write their ideas on the sheet.",
+"After two or three minutes, call \"Move!\". Groups walk to the next sheet and add new ideas without repeating the earlier ones.",
+"When groups return to their first sheet, they read all of the ideas and report the most interesting ones."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"What are the advantages of social media?",
+"What are the disadvantages of social media?",
+"What makes a good teacher?",
+"How can we protect the environment?"
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"Learners put a tick next to ideas they agree with, and a question mark next to ideas they do not understand.",
+"Use pictures instead of questions, and ask learners to write a caption.",
+"Use it to review a unit: each sheet has one lesson topic and learners write what they remember."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: Use different coloured pens for each group, so you can see who wrote which idea and how many ideas each group contributed."
+}
+]
+},
+{
+"id": "grank",
+"group": "Brainstorming activities",
+"title": "Rank It",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Speaking, listening, negotiating, vocabulary"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "Intermediate"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "15 to 20 minutes"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Groups of 3 to 5"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "A list of items on the board or on cards"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"Give each group a list of 6 to 8 items to put in order from the most important (or the best) to the least important.",
+"Individually, each learner thinks of their own order for one minute.",
+"The group discusses and agrees on a single order. Learners must give reasons for their opinions.",
+"Each group presents its order and reasons. Compare the results."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"Which things are the most important for a happy life: family, money, health, friends, education, free time, a good job?",
+"What are the most important qualities for a good friend?",
+"Which things would you take to a desert island?"
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"Use a diamond shape: 1 item at the top, 2, 3, then 2, then 1 at the bottom.",
+"Each group tries to persuade another group to change its order.",
+"Use language for disagreeing politely: I see what you mean, but ..."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: Write useful phrases on the board for agreeing and disagreeing before the activity, and tick the phrases you hear."
+}
+]
+},
+{
+"id": "gfortunate",
+"group": "Brainstorming activities",
+"title": "Fortunately / Unfortunately",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Speaking, creative thinking, adverbs, story telling"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "Elementary and above"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "10 minutes"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Circle or groups of 6 to 8"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "None"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"Start a story with a simple sentence, such as \"I went to the market.\"",
+"The next learner adds a sentence beginning with \"Unfortunately ...\" and the next learner continues with \"Fortunately ...\".",
+"The story continues around the circle, switching between unfortunately and fortunately.",
+"Finish the story together and decide who added the funniest sentence."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"I went to the market. Unfortunately, it started to rain. Fortunately, I had an umbrella. Unfortunately, the wind took it away.",
+"I found a box. Unfortunately, it was empty. Fortunately, there was a note inside."
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"Use \"Luckily\" and \"Sadly\" or \"Surprisingly\" as well.",
+"Learners write each sentence on paper and pass it along.",
+"Use the past simple for stories and the future (will) for predictions."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: Keep the sentences short and let learners ask for a word if they need it. The goal is speed and imagination, not perfect grammar."
+}
+]
+},
+{
+"id": "ginvent",
+"group": "Brainstorming activities",
+"title": "Invent a Product and Pitch It",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Speaking, vocabulary, creative thinking, persuading"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "Intermediate"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "20 to 30 minutes"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Groups of 3 to 4"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "Paper, pens and a poster or sheet for each group"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"Give each group a problem, such as \"It is hard to carry many books\".",
+"Groups brainstorm possible inventions and choose one.",
+"They draw it, give it a name and decide what it does, who it is for and how much it costs.",
+"Each group presents its product for one minute. The class asks questions and votes for the best idea."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"A bag that charges your phone.",
+"A pen that translates words.",
+"A bicycle that cleans the air.",
+"An umbrella that lights your way."
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"Make a TV advertisement and act it out.",
+"Learners write a short product description, paying attention to adjectives.",
+"Add a rule: the product must be made from recycled materials."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: Give useful phrases first, such as \"It is designed to ...\", \"You can use it to ...\" and \"It will make life easier because ...\"."
+}
+]
+},
+{
 "id": "gbingo",
 "group": "Vocabulary games",
 "title": "Bingo",
@@ -1739,6 +3219,374 @@
 ]
 },
 {
+"id": "gslap",
+"group": "Vocabulary games",
+"title": "Slap the Board",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Vocabulary, listening, speed"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "All levels"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "10 minutes"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Two to four teams"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "Words or pictures on the board; a rolled-up paper or a fly swatter for each team"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"Write or stick about 12 words or pictures on the board.",
+"Teams line up in front of the board. Give the first learner of each team a swatter, or ask them to use a hand.",
+"Say a word, a definition or a sentence with a gap. The first player to touch the correct word wins a point.",
+"The players go to the back of the line and the next ones come forward."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"Say: It is a place where you buy medicine. (pharmacy)",
+"Say: The opposite of cheap. (expensive)",
+"Say: I ___ breakfast every day. (have)",
+"Say the word in your own language and ask for the English word."
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"Learners take turns as the caller.",
+"Write a mix of past forms and present forms, and call out the base verb.",
+"Use pictures for beginners and definitions for stronger learners."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: Make a rule that players must tap, not hit hard, and that the whole team must call out the word together after the point."
+}
+]
+},
+{
+"id": "ghunt",
+"group": "Vocabulary games",
+"title": "Vocabulary Scavenger Hunt",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Vocabulary, reading, speaking"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "Beginner and above"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "15 minutes"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Teams of 3 to 4"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "A list of items to find (written on paper or on the board)"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"Give each team a list of 8 to 10 things to find in the classroom or in their bags, such as \"something red\" or \"a pencil\".",
+"On the signal, teams collect the objects (or take a photograph of them) and put them on a table.",
+"The first team to find everything shouts the final word.",
+"Check the objects: the team must say the name of each object in English to score a point."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"Find something round, something you can write with, something made of plastic.",
+"Find five words on the classroom wall that begin with S.",
+"Find something you wear, something you eat, something you read."
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"Make it a picture hunt: learners find pictures in the textbook that match the words.",
+"Learners must make a sentence: This is a pen. It is blue.",
+"Hide word cards around the room and ask the team to find them and read them aloud."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: In a small room, ask learners to point and say the object, rather than collect it, to keep the classroom tidy."
+}
+]
+},
+{
+"id": "gbomb",
+"group": "Vocabulary games",
+"title": "Pass the Bomb",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Vocabulary, speaking, speed"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "All levels"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "10 minutes"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Circle or groups of 6 to 8"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "A small object to pass (a ball or an eraser) and a timer"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"Choose a category, such as fruit. Learners sit or stand in a circle.",
+"Start the timer secretly (use a phone with a hidden countdown) and pass the \"bomb\" quickly around.",
+"Each learner who gets the bomb says one word from the category and passes it on. No repeats.",
+"When the timer rings, the learner with the bomb is \"out\" or has to answer a question."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"Category: things in the kitchen.",
+"Category: words that start with B.",
+"Category: verbs in the past simple.",
+"Category: jobs."
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"The learner with the bomb must make a sentence with the word.",
+"Change the category every time the bomb passes round once.",
+"Use teams: the team with the bomb loses a point."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: Make the countdown random (10 to 30 seconds), so the game stays exciting and learners cannot guess when it will end."
+}
+]
+},
+{
+"id": "ganagram",
+"group": "Vocabulary games",
+"title": "Anagram Race",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Spelling, vocabulary"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "Elementary and above"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "10 to 15 minutes"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Teams of 3 to 4"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "Scrambled words on the board or on cards"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"Write 8 to 10 scrambled words from the current unit on the board, for example \"ctoodr\" (doctor).",
+"Teams work together to unscramble each word and write the correct answer on paper.",
+"The first team to finish shouts \"Done!\" and the teacher checks the answers.",
+"Teams score a point for each correct, correctly spelled word. The team with the most points wins."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"ctoodr = doctor",
+"hscool = school",
+"ahceert = teacher",
+"ietgr = tiger"
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"Give a clue for each word, such as a definition or a topic.",
+"Learners create anagrams for another team.",
+"Use the letters of one long word and make as many short words as possible (for example \"classroom\")."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: Check the anagrams yourself before the lesson. Some letters make more than one word, such as \"listen\" and \"silent\"."
+}
+]
+},
+{
+"id": "gladder",
+"group": "Vocabulary games",
+"title": "Word Ladder",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Spelling, vocabulary"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "Elementary and above"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "10 minutes"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Pairs or teams"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "Paper and pens"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"Write a start word and an end word on the board, for example CAT and DOG.",
+"Learners change one letter at a time to make a new, real word at each step.",
+"The chain must connect the start word to the end word using as few steps as possible.",
+"The first pair or team to complete the ladder reads it aloud."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"CAT - COT - COG - DOG",
+"HEAD - HEAL - TEAL - TELL - TALL - TAIL",
+"BAD - BED - BET - BEE"
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"Give a time limit and score a point for each correct ladder.",
+"Learners write a definition for each word on the ladder.",
+"Learners make their own ladder for another pair to solve."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: Start with three-letter words for beginners, and move to longer words as the class improves."
+}
+]
+},
+{
 "id": "gauction",
 "group": "Grammar games",
 "title": "Sentence Auction",
@@ -2235,6 +4083,369 @@
 {
 "t": "note",
 "x": "Teacher tip: Teach the prepositions first: in, on, under, behind, next to, between, in front of."
+}
+]
+},
+{
+"id": "gliving",
+"group": "Grammar games",
+"title": "Living Sentences",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Grammar, word order, sentence building"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "Beginner and above"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "10 minutes"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Groups of 5 to 7"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "Large word cards (one word per card) or paper"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"Write a sentence word by word on separate cards, such as \"She goes to school by bus.\"",
+"Give one card to each learner in the group. They stand in a mixed order.",
+"Learners arrange themselves in the correct order to make the sentence and read it aloud.",
+"The first team with the correct order wins a point. Swap the cards between teams."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"I like noodles. / She does not like noodles. / Do you like noodles?",
+"Yesterday I went to the market.",
+"If it rains, we will stay at home."
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"Give a punctuation card (a full stop, a comma, a question mark) to one learner.",
+"Ask learners to change the sentence: swap one learner for another word.",
+"Scatter two groups' cards and let the teams race to build their own sentences."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: Write each word in a different colour, so the cards of one team are easy to separate from the others."
+}
+]
+},
+{
+"id": "gifchain",
+"group": "Grammar games",
+"title": "If Chain",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Grammar (conditionals), speaking"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "Elementary to intermediate"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "10 minutes"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Circle or groups of 5 to 6"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "None"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"The first learner says an if sentence. For example: \"If I win the lottery, I will buy a house.\"",
+"The next learner uses the result in a new if clause: \"If I buy a house, I will ...\"",
+"Learners continue around the circle. Each sentence must use the previous result as its condition.",
+"If a learner hesitates for more than five seconds or makes a mistake, the group starts a new chain."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"If it rains tomorrow, I will stay at home. If I stay at home, I will watch TV.",
+"If I had a lot of money, I would travel. If I travelled, I would visit Japan."
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"Use the second conditional: If I were ..., I would ...",
+"Write the chain on the board as it grows.",
+"Teams compete for the longest correct chain."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: Say the conditional pattern on the board before you start and use only one type of conditional per round."
+}
+]
+},
+{
+"id": "gtennis",
+"group": "Grammar games",
+"title": "Question Tennis",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Grammar (question forms), speaking, listening"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "Elementary and above"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "10 minutes"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Pairs or two teams"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "None"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"Learners work in pairs or in two teams. Choose a topic, such as food.",
+"One player asks a question about the topic. The other answers and \"hits the ball back\" with a new question.",
+"The pair continues without a pause, like a tennis rally.",
+"A player who cannot think of a question, repeats a question or hesitates for more than five seconds loses a point."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"Do you like spicy food? Yes, I do. What did you eat for lunch?",
+"When did you start learning English? Two years ago. Why do you like English?"
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"Make the rule: all questions must begin with a different question word.",
+"Play with a ball, throwing it back and forth.",
+"Use a topic from the unit and give a bonus point for using new words."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: Walk around and note typical question errors, such as missing do/does, and write them on the board for correction after the game."
+}
+]
+},
+{
+"id": "gdiceg",
+"group": "Grammar games",
+"title": "Roll and Make Sentences",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Grammar, speaking, writing"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "Elementary and above"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "10 to 15 minutes"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Groups of 3 to 4"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "A dice for each group and a chart on the board"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"Draw a chart on the board with numbers 1 to 6 in three columns: subjects (I, you, he, she, we, they), verbs and objects or places.",
+"Learners take turns to roll the dice three times and make a sentence from the three words.",
+"The group decides if the sentence is correct and meaningful. A correct sentence scores one point.",
+"Change the chart to practise different grammar."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"Subject 2 + verb 4 + object 6: You eat noodles.",
+"Use time words: yesterday, every day, tomorrow.",
+"Use question words to build questions."
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"Roll for the tense: 1-2 present, 3-4 past, 5-6 future.",
+"Write the sentences down and read them to the class.",
+"No dice? Use numbered pieces of paper in a bag or a number generator on a phone."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: Include a few silly combinations. They make learners laugh and help them see that grammar can be correct but the meaning strange."
+}
+]
+},
+{
+"id": "gblind",
+"group": "Grammar games",
+"title": "Blindfold Obstacle Course",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Prepositions, directions, imperatives, listening"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "Beginner to elementary"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "15 minutes"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Pairs or teams"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "A scarf for a blindfold; chairs, bags and boxes to make a course"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"Make a simple obstacle course with chairs, bags and boxes.",
+"One learner puts on the blindfold. The partner stands outside the course and gives directions to guide them through.",
+"Only English commands are allowed: turn left, go straight, stop, step over, go around.",
+"Time each pair. Change roles. The pair with the fastest, safest time wins."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"Go straight. Stop. Turn right. Walk three steps.",
+"Go around the chair. Step over the bag. Put the pen on the box.",
+"Go under the table. Pick up the book next to the door."
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"Use a map on paper instead of a course: one learner draws what they hear.",
+"The blindfolded learner repeats each command first.",
+"Hide an object and guide the blindfolded learner to find it."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: Keep the course simple and safe, and keep the commands to a single function (directions or prepositions) in each round."
 }
 ]
 },
@@ -2739,6 +4950,226 @@
 ]
 },
 {
+"id": "gdictogloss",
+"group": "Listening games",
+"title": "Dictogloss",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Listening, writing, grammar"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "Intermediate"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "20 minutes"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Individual, then pairs, then groups of 4"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "A short text of 4 to 6 sentences read aloud by the teacher"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"Tell learners the topic of the text. Read the text at normal speed while learners just listen.",
+"Read it again. Learners take notes of key words, but do not try to write every word.",
+"In pairs, learners compare notes and then join another pair to rebuild the text as close to the original as possible.",
+"Read the text a third time and show the original. Groups compare and discuss the differences."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"A short text about a daily routine, a festival or a famous place.",
+"A short news item or a story you wrote for the class.",
+"A paragraph that uses the grammar of the lesson (for example the past simple)."
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"Use a recording instead of reading the text yourself.",
+"Give a list of 8 key words to help beginners.",
+"Ask learners to focus on the grammar mistakes in their own text when they compare it with the original."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: Choose a text with several examples of the target grammar. Learners notice the grammar when they try to rebuild the text."
+}
+]
+},
+{
+"id": "gmapdir",
+"group": "Listening games",
+"title": "Follow the Route",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Listening, directions, prepositions of place"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "Elementary and above"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "10 to 15 minutes"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Pairs"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "A simple map for each learner (one with labelled places, one without)"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"Student A has a map with places labelled. Student B has the same map without labels, and a starting point.",
+"A gives directions from the start to a place, without naming it: \"Go straight, turn left at the bank, it is next to the library.\"",
+"B follows the directions with a finger or pencil and writes the name of the place.",
+"Swap roles with a new map."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"Go straight for two blocks. Turn right at the traffic lights.",
+"It is opposite the post office, between the shop and the school.",
+"Walk past the market. It is on your left."
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"Make the map of the school or the village where the learners live.",
+"Teacher gives the directions and the whole class follows on their maps.",
+"Learners draw their own maps and give the directions to a partner."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: Teach phrases such as \"turn left\", \"go past\" and \"on your right\" before the game, and keep the map simple at first."
+}
+]
+},
+{
+"id": "gruntf",
+"group": "Listening games",
+"title": "Run to True or False",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Listening, comprehension, grammar"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "All levels"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "10 minutes"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Whole class"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "Two signs (True and False) on opposite sides of the room"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"Put the TRUE sign on one side of the room and the FALSE sign on the other.",
+"Read a statement. Learners walk or run to the side they think is correct.",
+"Ask a few learners to explain their choice. Give a point for a correct answer and a good reason.",
+"Read the next statement."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"Cambodia is in Southeast Asia. (True)",
+"A dog has six legs. (False)",
+"\"He go to school\" is correct English. (False)",
+"The past tense of \"go\" is \"went\". (True)"
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"Use a story or a reading text: read statements about it.",
+"Learners write the statements for the class.",
+"Use three signs for True, False and Not sure/Not mentioned."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: In a crowded room, ask learners to point to the side or stand up or sit down, instead of walking."
+}
+]
+},
+{
 "id": "ghangman",
 "group": "Spelling",
 "title": "Hangman",
@@ -3094,6 +5525,225 @@
 ]
 },
 {
+"id": "gsilent",
+"group": "Writing games",
+"title": "Silent Chat (Written Conversation)",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Writing, reading, question forms"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "Elementary and above"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "10 to 15 minutes"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Pairs"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "Paper and pens"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"Give each pair one sheet of paper and a topic. Learners must not speak.",
+"Partner A writes a question or a comment, and passes the paper to B.",
+"B reads it, writes an answer and adds a new question. They continue for five to ten minutes.",
+"Pairs read their conversation aloud or swap it with another pair."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"Topic: My weekend.",
+"Topic: My favourite food.",
+"Topic: A place I want to visit."
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"Use one sheet for a group of three, passed around the table.",
+"Set a focus: only past tense questions and answers.",
+"Ask learners to correct a conversation written by another pair."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: Use this when learners are shy about speaking: it is a quiet way to practise real communication."
+}
+]
+},
+{
+"id": "gsaga",
+"group": "Writing games",
+"title": "50-Word Story (Mini-Saga)",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Writing, narrative, vocabulary"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "Elementary to intermediate"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "15 to 20 minutes"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Individual or pairs"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "Paper and pens"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"Explain that a mini-saga is a complete story in exactly 50 words (30 for beginners).",
+"Give a story starter or a picture, and a few minutes to plan: who, where, what happens, how it ends.",
+"Learners write the story, count their words, then cut or add words until it is exactly 50.",
+"Learners read their stories aloud or put them on the wall."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"Start: Last night I heard a strange noise ...",
+"Picture: a boy with an old key.",
+"Start: The bus was late, so ..."
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"Write only in the past simple, or only use time words such as first, then, after that.",
+"Pairs exchange stories and suggest one improvement.",
+"Write a story in exactly 20 words (a micro story) for a quicker warm-up."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: The word limit teaches learners to choose words carefully, so it is also a good activity for editing."
+}
+]
+},
+{
+"id": "gadvice",
+"group": "Writing games",
+"title": "Problem Page (Dear Teacher)",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Writing, modal verbs (should, could), reading"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "Intermediate"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "20 minutes"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Pairs or groups of 3 to 4"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "Paper and pens"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"Each learner writes a short problem letter (3 to 4 sentences) about a made-up problem.",
+"Learners pass their letters to another pair or group.",
+"The pair reads the problem and writes advice using should, shouldn't, could and had better.",
+"Return the replies. The class discusses the best and funniest advice."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"I cannot sleep at night because I use my phone too much.",
+"My friend always copies my homework.",
+"I am afraid to speak English in class."
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"Learners read the letter aloud and the class gives advice orally.",
+"Give a problem on the board and ask for several pieces of advice.",
+"Answer in a tone: serious, funny or very formal."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: Tell learners to invent problems, so nobody has to share a real personal problem in front of the class."
+}
+]
+},
+{
 "id": "gsun",
 "group": "Self-study activities",
 "title": "Word Sun",
@@ -3307,6 +5957,152 @@
 ]
 },
 {
+"id": "glabel",
+"group": "Self-study activities",
+"title": "Label Your Home",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Vocabulary, spelling, self-study"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "Beginner and above"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "5 minutes a day"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Individual"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "Sticky notes or small pieces of paper and tape"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"Write the English names of ten things in your home on small pieces of paper, for example door, window, table, chair.",
+"Stick each label on the object.",
+"Every time you use or see the object, say the word aloud.",
+"After a week, take the labels off and test yourself. Write the words you forgot on new labels."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"Kitchen: pot, spoon, plate, fridge.",
+"Bedroom: bed, pillow, shelf, mirror.",
+"Bathroom: soap, towel, tap, bucket."
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"Add a short phrase on the label: open the door, a cup of water.",
+"Label with a colour or a picture for words that are hard to remember.",
+"Ask a family member to point to objects and quiz you."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: Learners can show a photograph of their labelled home to the class, which helps to motivate other learners."
+}
+]
+},
+{
+"id": "gshadow",
+"group": "Self-study activities",
+"title": "Shadowing",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Listening, pronunciation, speaking, self-study"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "Elementary and above"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "10 minutes a day"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Individual"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "A short audio recording and its transcript, or a video with captions"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"Choose a short recording (30 to 60 seconds) at the right level. Listen once and read the transcript.",
+"Play the recording again and speak at the same time, copying the speed, stress and rhythm.",
+"Repeat three to five times, then record yourself and compare it with the original.",
+"Mark the words that you found difficult and practise them separately."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"A short dialogue from the course book audio.",
+"A slow news report or a story for learners.",
+"A short video from a teacher, with captions."
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"Shadow with a delay of one or two words, like an echo.",
+"Shadow quietly on the bus or while walking.",
+"Record yourself once a week to hear how you improve."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: Ask learners to choose a text of about 60 words and to practise it all week. They should perform it in class on Friday."
+}
+]
+},
+{
 "id": "gjeopardy",
 "group": "Review games",
 "title": "Jeopardy-style Quiz",
@@ -3446,6 +6242,225 @@
 {
 "t": "note",
 "x": "Teacher tip: Prepare cards from your unit review so the activity is exactly on target."
+}
+]
+},
+{
+"id": "gsnowball",
+"group": "Review games",
+"title": "Snowball Questions",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Review, speaking, question forms"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "All levels"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "10 to 15 minutes"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Whole class"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "Scrap paper"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"Each learner writes one review question about the unit on a piece of paper, and screws the paper into a ball (a \"snowball\").",
+"On the signal, everyone throws their snowball across the room. (Make a rule: a gentle throw, no throwing at faces.)",
+"Each learner picks up a snowball, opens it and answers the question aloud to a partner or to the class.",
+"Repeat the throw several times and finish by collecting the best questions."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"What is the past tense of \"eat\"?",
+"Give three words for family members.",
+"What do you do if a friend is sad?"
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"Ask learners to write answers on the back, and give the paper to the author for checking.",
+"Use teams: the first team to answer ten snowballs wins.",
+"Write one grammar mistake on each paper and the learner has to correct it."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: Check the questions quickly as you collect them, and use the best ones in your next quiz."
+}
+]
+},
+{
+"id": "gparcel",
+"group": "Review games",
+"title": "Pass the Parcel Review",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Review, speaking, vocabulary, grammar"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "Elementary and above"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "10 to 15 minutes"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Circle or groups of 6 to 8"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "A small object and several question cards (or numbered papers) wrapped in layers of paper"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"Wrap a small prize in several layers of paper. Put a question on each layer.",
+"Learners pass the parcel around the circle while you play music or clap.",
+"When you stop, the learner holding the parcel unwraps one layer and answers the question.",
+"If the learner answers correctly, they keep the layer. The learner with the most layers at the end wins the small prize."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"What is the opposite of \"cheap\"?",
+"Make a sentence with \"always\".",
+"Name five things in a bedroom."
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"No music? Pass while a learner counts to ten in English.",
+"No materials? Pass an object and ask a question from a list on the board.",
+"Learners write the questions."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: Keep the prize small, such as a sticker or a sweet, or use a point for the team instead of a prize."
+}
+]
+},
+{
+"id": "gexit",
+"group": "Review games",
+"title": "3-2-1 Exit Ticket",
+"blocks": [
+{
+"t": "kv",
+"k": "Skills",
+"x": "Review, writing, self-assessment"
+},
+{
+"t": "kv",
+"k": "Level",
+"x": "All levels"
+},
+{
+"t": "kv",
+"k": "Time",
+"x": "5 minutes"
+},
+{
+"t": "kv",
+"k": "Group",
+"x": "Individual"
+},
+{
+"t": "kv",
+"k": "Materials",
+"x": "Small pieces of paper"
+},
+{
+"t": "h",
+"x": "How to play"
+},
+{
+"t": "ol",
+"items": [
+"At the end of the lesson, each learner writes three things they learned, two things they found easy or enjoyed, and one question or thing that is still difficult.",
+"Learners put their papers into a box, or give them to you at the door.",
+"You read the papers and note the common questions.",
+"Start the next lesson by answering the questions and revising the points that learners found difficult."
+]
+},
+{
+"t": "h",
+"x": "Examples you can use"
+},
+{
+"t": "ul",
+"items": [
+"3: I learned the word \"journey\". I learned the past tense of \"buy\". I learned how to ask for directions.",
+"2: I liked the game. I understood the listening.",
+"1: I do not understand the difference between \"much\" and \"many\"."
+]
+},
+{
+"t": "h",
+"x": "Variations"
+},
+{
+"t": "ul",
+"items": [
+"Use a different form each time: one word that describes the lesson, one new sentence, one thing to practise.",
+"Learners share their papers in pairs before giving them to you.",
+"Use traffic-light cards: green (I understood), yellow (I partly understood), red (I did not understand)."
+]
+},
+{
+"t": "note",
+"x": "Teacher tip: Use the answers to plan your next lesson. Learners then see that their answers matter."
 }
 ]
 },
