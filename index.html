@@ -1076,7 +1076,7 @@ function levelRange(t){
   if(!f.length)return[1,5];let lo=f[0][1],hi=f[f.length-1][1];if(/and above/.test(t))hi=5;return[lo,hi];
 }
 const planRank=l=>{l=(l||'').toLowerCase();return /beginner|\ba1\b/.test(l)?1:/elementary|\ba2\b/.test(l)?2:/upper|\bb2\b/.test(l)?4:/intermediate|\bb1\b/.test(l)?3:/advanced|\bc1\b/.test(l)?5:0};
-const STAGE_GROUPS={warm:['Warm-ups and energizers','Speaking games'],controlled:['Vocabulary games','Grammar games','Listening games','Spelling'],guided:['Grammar games','Vocabulary games','Speaking games','Listening games'],free:['Speaking games','Writing games','Grammar games'],review:['Review games','Vocabulary games','Spelling'],practice:['Vocabulary games','Grammar games','Speaking games','Listening games','Writing games']};
+const STAGE_GROUPS={warm:['Warm-ups and energizers','Brainstorming activities','Speaking games'],controlled:['Vocabulary games','Grammar games','Listening games','Spelling'],guided:['Grammar games','Vocabulary games','Speaking games','Listening games'],free:['Speaking games','Brainstorming activities','Writing games','Grammar games'],review:['Review games','Vocabulary games','Spelling'],practice:['Vocabulary games','Grammar games','Speaking games','Listening games','Writing games','Brainstorming activities']};
 function stageKind(name){
   const n=(name||'').toLowerCase();
   if(/warm|lead-in|lead in/.test(n))return 'warm';
